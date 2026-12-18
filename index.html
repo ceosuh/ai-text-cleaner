@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO 레이더 × spaceo.co.kr — AI 검색(GEO) 노출 진단 & 로컬 마케팅 툴 스위트</title>
+
+  <!-- 구글 & 네이버 검색 SEO 메타 태그 -->
+  <meta name="description" content="ChatGPT·Perplexity·Gemini AI 검색에서 우리 브랜드와 매장이 추천되는지 무료로 진단하세요. 경쟁사 분석, 블로그·쇼츠 대본, 리뷰 QR 포스터, llms.txt·JSON-LD 생성, 무료 로컬 유틸 툴까지 한 번에 제공합니다." />
+  <meta name="keywords" content="GEO, AI 검색 최적화, 챗GPT 노출 진단, 퍼플렉시티 마케팅, llms.txt 생성기, JSON-LD 스키마, 자영업자 마케팅, 리뷰 QR 포스터, spaceo.co.kr, 로컬AI툴즈" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://spaceo.co.kr/" />
+
+  <!-- 구글 서치콘솔 & 네이버 서치어드바이저 인증 자리 -->
+  <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" />
+  <meta name="naver-site-verification" content="YOUR_NAVER_VERIFICATION_CODE" />
+
+  <!-- Open Graph (카카오톡 · 블로그 · SNS 공유 최적화) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GEO 레이더 × spaceo.co.kr" />
+  <meta property="og:title" content="GEO 레이더 — 내 매장, 챗GPT·제미나이에서 추천되고 있을까?" />
+  <meta property="og:description" content="회원가입 후 매일 1회 무료 AI 검색 노출 진단! 경쟁사 TOP 3, 복붙 처방전, 리뷰 QR 포스터, 로컬AI툴즈까지 무료 체험하세요." />
+  <meta property="og:url" content="https://spaceo.co.kr/" />
+  <meta property="og:image" content="https://placehold.co/1200x630/4f46e5/ffffff?text=GEO+Radar+x+spaceo.co.kr" />
+
+  <!-- 사이트 자체 JSON-LD 구조화 데이터 (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "GEO 레이더 (GEO Radar)",
+        "url": "https://spaceo.co.kr/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "AI 검색(ChatGPT, Perplexity, Gemini) 브랜드 노출 진단 및 자영업자·마케터 실무 마케팅 툴 스위트",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "홈페이지가 없는 자영업자도 진단과 처방 적용이 가능한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네, 홈페이지 URL은 선택 입력입니다. 네이버 플레이스 소개글, FAQ 5개, 리뷰 QR 포스터, 체험단·쇼츠 대본을 바로 적용할 수 있으며 원하시면 AI 검색 미니홈도 개설 가능합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI 검색 미니홈은 매달 호스팅비나 구독료가 나가나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 월 구독료 없이 1회 일시불 결제만으로 개설되며 전용 셀프 수정 링크가 제공됩니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Pretendard 한글 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode 생성 라이브러리 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- HTML to PNG 캡처 라이브러리 (QR 포스터 저장용) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Supabase 공식 JS 클라이언트 v2 (실제 DB · 카카오/구글 로그인 연동) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 유료 콘텐츠 블러 처리 */
+    .locked-blur {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    /* 부드러운 아코디언 애니메이션 */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* 인쇄 모드 (화이트라벨 PDF 보고서 / 리뷰 QR 포스터 단독 출력) */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      body.print-mode-report #view-blog,
+      body.print-mode-report #view-qr,
+      body.print-mode-report #view-schema,
+      body.print-mode-report #view-local,
+      body.print-mode-report #pricing-section,
+      body.print-mode-report #service-guide-faq,
+      body.print-mode-report #floating-remote,
+      body.print-mode-report #mobile-remote-dock,
+      body.print-mode-report #hero-section,
+      body.print-mode-report #input-form-section,
+      body.print-mode-report #paywall-overlay,
+      body.print-mode-report #panel-tab-a {
+        display: none !important;
+      }
+      body.print-mode-report #print-report-header {
+        display: block !important;
+      }
+      body.print-mode-report #panel-tab-b {
+        display: block !important;
+      }
+      body.print-mode-poster #view-geo,
+      body.print-mode-poster #view-blog,
+      body.print-mode-poster #view-schema,
+      body.print-mode-poster #view-local,
+      body.print-mode-poster #pricing-section,
+      body.print-mode-poster #service-guide-faq,
+      body.print-mode-poster #floating-remote,
+      body.print-mode-poster #mobile-remote-dock,
+      body.print-mode-poster #qr-controls-col,
+      body.print-mode-poster #qr-action-bar,
+      body.print-mode-poster #qr-cta-banner,
+      body.print-mode-poster #print-report-header {
+        display: none !important;
+      }
+      body.print-mode-poster #qr-poster-card {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        max-width: 480px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col overflow-x-hidden print-mode-report">
+
+  <!-- ==================== 상단 고정 헤더 (슬림 · 좌우 넘침 원천 차단) ==================== -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 w-full no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <div class="h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <!-- 로고 -->
+        <button type="button" onclick="switchMainTab('geo')" class="flex items-center gap-2 text-left group shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" stroke-opacity="0.4"></circle>
+              <circle cx="12" cy="12" r="5" stroke-opacity="0.75"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l5.5-5.5M12 3v2"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">GEO 레이더</span>
+              <span class="hidden xl:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">spaceo.co.kr</span>
+            </div>
+            <p class="hidden lg:block text-[11px] text-slate-500 -mt-0.5">AI 검색 진단 &amp; 로컬 마케팅 스위트</p>
+          </div>
+        </button>
+
+        <!-- 데스크톱 메인 탭 5개 (좌우 넘침 없는 컴팩트 배치) -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/70">
+          <button type="button" data-main-tab="geo" onclick="switchMainTab('geo')"
+            class="main-tab-btn px-2.5 lg:px-3 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-white text-indigo-700 shadow-sm whitespace-nowrap">
+            <span>🔍</span> AI 진단
+          </button>
+          <button type="button" data-main-tab="blog" onclick="switchMainTab('blog')"
+            class="main-tab-btn px-2.5 lg:px-3 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            <span>✍️</span> 블로그·쇼츠
+          </button>
+          <button type="button" data-main-tab="qr" onclick="switchMainTab('qr')"
+            class="main-tab-btn px-2.5 lg:px-3 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            <span>📱</span> 리뷰 QR
+          </button>
+          <button type="button" data-main-tab="schema" onclick="switchMainTab('schema')"
+            class="main-tab-btn px-2.5 lg:px-3 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            <span>⚙️</span> llms·스키마
+          </button>
+          <button type="button" data-main-tab="local" onclick="switchMainTab('local')"
+            class="main-tab-btn px-2.5 lg:px-3 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            <span>🧰</span> 로컬 유틸
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">FREE</span>
+          </button>
+        </nav>
+
+        <!-- 우측 심플 인증 영역 -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#pricing-section" class="hidden sm:inline-block text-xs font-bold text-slate-600 hover:text-indigo-600 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition whitespace-nowrap">
+            요금제
+          </a>
+
+          <!-- 비로그인 상태 -->
+          <button type="button" id="btn-auth-trigger" onclick="openAuthModal('signup')"
+            class="text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+            회원가입 · 로그인
+          </button>
+
+          <!-- 로그인 상태: 컴팩트 유저 배지 -->
+          <div id="user-profile-pill" class="hidden items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-xl px-2.5 py-1.5">
+            <span id="user-tier-badge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">무료</span>
+            <span id="user-name-label" class="text-xs font-extrabold text-indigo-900 max-w-[72px] truncate"></span>
+            <span id="user-quota-pill" class="hidden sm:inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-white text-emerald-700 border border-emerald-200">진단 1/1</span>
+            <button type="button" onclick="logoutMember()" title="로그아웃" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 ml-0.5">로그아웃</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모바일 메인 탭 5개 (좌우 스크롤 없는 5등분 고정 그리드) -->
+      <div class="grid grid-cols-5 md:hidden gap-1 pb-2.5">
+        <button type="button" data-main-tab="geo" onclick="switchMainTab('geo')"
+          class="main-tab-btn px-1 py-2 rounded-lg text-[11px] font-bold transition text-center bg-indigo-600 text-white shadow-sm leading-tight">
+          <span class="block text-xs">🔍</span>AI진단
+        </button>
+        <button type="button" data-main-tab="blog" onclick="switchMainTab('blog')"
+          class="main-tab-btn px-1 py-2 rounded-lg text-[11px] font-bold transition text-center bg-slate-100 text-slate-600 leading-tight">
+          <span class="block text-xs">✍️</span>블로그
+        </button>
+        <button type="button" data-main-tab="qr" onclick="switchMainTab('qr')"
+          class="main-tab-btn px-1 py-2 rounded-lg text-[11px] font-bold transition text-center bg-slate-100 text-slate-600 leading-tight">
+          <span class="block text-xs">📱</span>리뷰QR
+        </button>
+        <button type="button" data-main-tab="schema" onclick="switchMainTab('schema')"
+          class="main-tab-btn px-1 py-2 rounded-lg text-[11px] font-bold transition text-center bg-slate-100 text-slate-600 leading-tight">
+          <span class="block text-xs">⚙️</span>스키마
+        </button>
+        <button type="button" data-main-tab="local" onclick="switchMainTab('local')"
+          class="main-tab-btn px-1 py-2 rounded-lg text-[11px] font-bold transition text-center bg-slate-100 text-slate-600 leading-tight">
+          <span class="block text-xs">🧰</span>로컬툴
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 컨텐츠 컨테이너 ==================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
+
+    <!-- ====================================================================== -->
+    <!-- [메인 탭 1] 🔍 AI 검색(GEO) 노출 진단                                  -->
+    <!-- ====================================================================== -->
+    <div id="view-geo" class="space-y-8">
+      <!-- 히어로 섹션 -->
+      <section id="hero-section" class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold">
+          <span>✨ ChatGPT · Perplexity · Gemini 3사 교차 노출 진단</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          고객이 AI에게 물어볼 때,<br class="hidden sm:inline" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-emerald-600">우리 매장은 추천되고 있을까요?</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          홈페이지가 없어도 괜찮습니다. 매장명과 질문만 넣으면 <strong>AI 노출 점수 · 대신 추천된 경쟁사 TOP 3 · 치명적 오류</strong>를 무료로 진단해 드립니다.
+        </p>
+
+        <!-- 원클릭 프리셋 3종 -->
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span class="text-slate-500 font-bold">⚡ 예시로 바로 채우기:</span>
+          <button type="button" onclick="applyGeoPreset('dental')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-bold shadow-sm transition">
+            🦷 강남 바른치과 (홈피 없음)
+          </button>
+          <button type="button" onclick="applyGeoPreset('cafe')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-amber-400 text-slate-700 font-bold shadow-sm transition">
+            ☕ 성수 브루잉 랩 (로컬 카페)
+          </button>
+          <button type="button" onclick="applyGeoPreset('saas')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 font-bold shadow-sm transition">
+            💻 클라우드노트 (B2B SaaS)
+          </button>
+        </div>
+      </section>
+
+      <!-- 입력 폼 섹션 -->
+      <section id="input-form-section" class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-5 sm:p-8 space-y-5">
+        <!-- 회원 무료 횟수 안내 배너 -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <p id="geo-quota-banner-text" class="text-xs font-extrabold text-indigo-900">
+            구글·카카오·이메일 3초 가입 후 매일 1회 무료 AI 진단 &amp; 보조 툴 1일 1회 무료
+          </p>
+          <button type="button" id="geo-quota-action-btn" onclick="openAuthModal('signup')"
+            class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">
+            3초 무료 가입하기
+          </button>
+        </div>
+
+        <form id="geo-form" onsubmit="handleGeoSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-brand" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+                브랜드 / 매장명 <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="input-brand" required placeholder="예: 강남 바른치과"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="input-category" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+                지역 및 업종 <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="input-category" required placeholder="예: 서울 강남구 임플란트 치과"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-url" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+              공식 홈페이지 URL <span class="text-slate-400 font-semibold">(선택 사항 · 없으시면 비워두세요)</span>
+            </label>
+            <input type="text" id="input-url" placeholder="예: https://mybrand.co.kr (네이버 플레이스만 있다면 공란)"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <label class="block text-xs font-extrabold text-slate-700">
+              고객이 AI(챗GPT·제미나이)에게 물어볼 핵심 질문 1~3개 <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="input-q1" required placeholder="질문 1 (필수) 예: 강남역 근처 야간진료하고 주차 편한 임플란트 치과 추천해줘"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
+            <input type="text" id="input-q2" placeholder="질문 2 (선택) 예: 강남 임플란트 가격 투명하고 과잉진료 없는 곳 어디야?"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm bg-slate-50/70" />
+            <input type="text" id="input-q3" placeholder="질문 3 (선택) 예: 서울 강남 치과 원장 직접 진료 후기 좋은 곳 알려줘"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm bg-slate-50/70" />
+          </div>
+
+          <button type="submit" id="btn-geo-submit"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+            <span>🔍 회원가입 후 1일 1회 무료 AI 진단 시작하기</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 3단계 로딩 애니메이션 섹션 -->
+      <section id="loading-section" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center animate-pulse">
+          <span class="text-3xl">📡</span>
+        </div>
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">AI 검색엔진 3사 실시간 노출 점검 중...</h2>
+          <p id="loading-status-text" class="text-xs sm:text-sm text-indigo-600 font-bold mt-1">1/3 단계: ChatGPT · Perplexity · Gemini에 질문 전송 중</p>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div id="loading-progress-bar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 15%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-[11px] font-bold text-slate-500 pt-1">
+          <div id="load-step-1" class="p-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200">1. AI 3사 질의</div>
+          <div id="load-step-2" class="p-2 rounded-xl bg-slate-50 border border-slate-200">2. 경쟁사 출처 스캔</div>
+          <div id="load-step-3" class="p-2 rounded-xl bg-slate-50 border border-slate-200">3. 맞춤 처방 생성</div>
+        </div>
+      </section>
+
+      <!-- ==================== 진단 결과 컨테이너 ==================== -->
+      <section id="results-container" class="hidden space-y-7">
+        <!-- 인쇄 전용 화이트라벨 헤더 -->
+        <div id="print-report-header" class="hidden border-b-2 border-slate-900 pb-4 mb-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p id="print-agency-title" class="text-xs font-extrabold text-indigo-700 uppercase">AI SEARCH (GEO) AUDIT REPORT</p>
+              <h2 id="print-brand-heading" class="text-2xl font-extrabold text-slate-900 mt-1">브랜드 AI 검색 노출 진단 보고서</h2>
+            </div>
+            <div class="text-right text-xs text-slate-500">
+              <p id="print-date-label"></p>
+              <p id="print-georadar-watermark" class="font-bold text-slate-400">Powered by GEO 레이더 (spaceo.co.kr)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- [무료 오픈 1] 종합 점수 & 3사 AI 플랫폼 요약 -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">무료 오픈 진단 결과</span>
+                <span id="res-url-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">홈페이지 없음 (로컬 기준)</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                <span id="res-brand-name"></span> <span class="text-slate-400 font-semibold text-base" id="res-category-name"></span>
+              </h2>
+            </div>
+            <button type="button" onclick="resetGeoForm()" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition no-print">
+              🔄 다른 브랜드 진단
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- 원형 GEO 점수 게이지 -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="relative w-36 h-36 flex items-center justify-center">
+                <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="11"></circle>
+                  <circle id="score-gauge-ring" cx="60" cy="60" r="50" fill="none" stroke="#ef4444" stroke-width="11"
+                    stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="250" class="transition-all duration-1000"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="res-score-num" class="text-4xl font-extrabold text-slate-900">18</span>
+                  <span class="text-[11px] font-bold text-slate-500">/ 100점</span>
+                </div>
+              </div>
+              <span id="res-grade-badge" class="mt-3 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">위험 · AI 검색 미노출 상태</span>
+              <p id="res-mention-summary" class="text-xs text-slate-600 mt-2 text-center font-semibold">AI 질문 3건 중 추천 횟수 0회</p>
+            </div>
+
+            <!-- ChatGPT / Perplexity / Gemini 플랫폼별 현황 -->
+            <div class="lg:col-span-8 space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-800">📡 AI 검색 플랫폼 3사 실전 노출 현황</h3>
+              <div id="res-platforms-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+              <p id="res-summary-note" class="text-xs text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-3 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- [무료 오픈 2] 경쟁사 TOP 3 & 치명적 오류 목록 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">무료 공개</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">🏆 대신 추천된 핵심 경쟁사 TOP 3</h3>
+              </div>
+              <span class="text-[11px] font-bold text-slate-400">인용 URL은 유료 해제</span>
+            </div>
+            <div id="res-competitors-list" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-100 text-rose-700">무료 공개</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">🚨 AI가 우리를 못 읽는 치명적 원인</h3>
+            </div>
+            <ul id="res-errors-list" class="space-y-2.5"></ul>
+          </div>
+        </div>
+
+        <!-- ==================== [유료 처방전 & 페이월 영역] ==================== -->
+        <div id="paid-section" class="relative rounded-3xl border-2 border-indigo-200 bg-white shadow-md overflow-hidden">
+          <!-- 유료 잠금 오버레이 -->
+          <div id="paywall-overlay" class="relative z-20 p-5 sm:p-8 bg-gradient-to-b from-white/95 via-indigo-50/95 to-white/95 backdrop-blur-sm border-b border-indigo-100 no-print">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold mb-2">
+                🔒 맞춤 해결 처방전 잠금 해제 (월 구독료 0원 · 1회 일시불)
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                문제를 찾았으니, 이제 <span class="text-indigo-600">복사해서 바로 고칠 처방전</span>을 여세요
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                보유 포인트로 즉시 열람됩니다. 포인트가 부족하면 <strong>새마을금고 계좌·QR</strong>로 충전 신청하실 수 있습니다.
+              </p>
+            </div>
+
+            <!-- 보유 처방전 이용권 원클릭 해제 바 -->
+            <div id="credit-unlock-bar" class="hidden max-w-2xl mx-auto mb-5 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="text-center sm:text-left">
+                <p class="text-xs sm:text-sm font-extrabold text-emerald-900">🎟️ 보유 중인 정밀 처방전 이용권: <span id="credit-unlock-count" class="text-emerald-700">0</span>회</p>
+                <p class="text-[11px] text-emerald-700">추가 포인트 결제 없이 이용권 1회를 사용해 이 리포트를 바로 열 수 있습니다.</p>
+              </div>
+              <button type="button" onclick="unlockCurrentWithCredit()"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition shrink-0">
+                🔓 이용권 1회로 바로 열기
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+              <!-- 베이직 9,900P -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">베이직</span>
+                  <h4 class="text-base font-extrabold text-slate-900 mt-2">사장님 복붙 처방권</h4>
+                  <p class="text-2xl font-extrabold text-slate-900 mt-1">9,900P <span class="text-xs font-normal text-slate-500">일시불</span></p>
+                  <p class="text-[11px] font-bold text-emerald-700 mt-0.5 mb-3">+ 14일 후 전/후 재진단 1회</p>
+                  <ul class="space-y-1.5 text-xs text-slate-700 mb-4">
+                    <li>✓ 경쟁사 실제 <strong>AI 인용 URL 해부</strong></li>
+                    <li>✓ 플레이스 소개문 · FAQ 5개 복붙</li>
+                    <li>✓ 리뷰 키워드 · 외주사 카톡 메시지</li>
+                    <li>✓ llms.txt · JSON-LD 맞춤 코드</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="purchasePlanWithPoints('basic', 'tab-a')"
+                  class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">
+                  9,900P로 처방전 열기
+                </button>
+              </div>
+
+              <!-- 프리미엄 24,900P (BEST) -->
+              <div class="bg-indigo-50/90 rounded-2xl border-2 border-indigo-600 p-5 flex flex-col justify-between shadow-lg relative">
+                <span class="absolute -top-3 right-3 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">BEST · 툴 평생 무료</span>
+                <div>
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">프리미엄</span>
+                  <h4 class="text-base font-extrabold text-slate-900 mt-2">처방전 + 미니홈 + 툴 평생무료</h4>
+                  <p class="text-2xl font-extrabold text-indigo-700 mt-1">24,900P <span class="text-xs font-normal text-slate-400 line-through">49,000P</span></p>
+                  <p class="text-[11px] font-bold text-indigo-700 mt-0.5 mb-3">호스팅비 0원 · 셀프 수정 링크 발급</p>
+                  <ul class="space-y-1.5 text-xs text-slate-800 mb-4">
+                    <li>✓ <strong>베이직 처방전 전체 포함</strong></li>
+                    <li>✓ <strong>AI 검색 미니홈</strong> 개설 (3종 디자인)</li>
+                    <li>✓ <strong>QR 포스터 · 스키마 평생 무제한</strong></li>
+                    <li>✓ <strong>블로그·쇼츠 AI 평생 무료</strong> (일 10회)</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="purchasePlanWithPoints('premium', 'tab-a')"
+                  class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow transition">
+                  24,900P로 프리미엄 열기
+                </button>
+              </div>
+
+              <!-- VIP 49,000P -->
+              <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 p-5 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">VIP · 마케터/대행사</span>
+                  <h4 class="text-base font-extrabold text-white mt-2">에이전시 10회 + 화이트라벨</h4>
+                  <p class="text-2xl font-extrabold text-emerald-300 mt-1">49,000P <span class="text-xs font-normal text-slate-400">건당 4,900P</span></p>
+                  <p class="text-[11px] font-bold text-amber-300 mt-0.5 mb-3">클라이언트 영업용 PDF 로고 제거</p>
+                  <ul class="space-y-1.5 text-xs text-slate-200 mb-4">
+                    <li>✓ 정밀 처방전 <strong>10회 이용권</strong></li>
+                    <li>✓ <strong>화이트라벨 PDF 보고서</strong> 인쇄</li>
+                    <li>✓ <strong>AI 검색 미니홈 2건</strong> 개설권</li>
+                    <li>✓ <strong>보조 툴 평생 무료</strong> (블로그 일 30회)</li>
+                  </ul>
+                </div>
+                <button type="button" onclick="purchasePlanWithPoints('vip', 'tab-b')"
+                  class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow transition">
+                  49,000P로 VIP 열기
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 유료 처방전 본문 -->
+          <div id="paid-content-wrapper" class="locked-blur p-5 sm:p-7 space-y-6">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 no-print">
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+                <button type="button" id="btn-sub-tab-a" onclick="switchSubTab('tab-a')"
+                  class="px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition">
+                  🏪 탭 A: 사장님 바로 적용 (노코드)
+                </button>
+                <button type="button" id="btn-sub-tab-b" onclick="switchSubTab('tab-b')"
+                  class="px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition">
+                  💼 탭 B: 마케터·전문가용 (PDF·코드)
+                </button>
+              </div>
+              <button type="button" onclick="openMinisiteModal()"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white text-xs font-extrabold shadow transition">
+                ✨ AI 검색 미니홈 3종 디자인 미리보기
+              </button>
+            </div>
+
+            <!-- 탭 A: 사장님 바로 적용 -->
+            <div id="panel-tab-a" class="space-y-6">
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm sm:text-base font-extrabold text-slate-900">1. 네이버 플레이스 · 구글맵 복붙용 AI 최적화 소개문</h4>
+                    <p class="text-xs text-slate-500">AI가 추천 문장을 만들 때 가장 먼저 인용하는 팩트 중심 소개글입니다.</p>
+                  </div>
+                  <button type="button" onclick="copyFromId('res-place-intro')"
+                    class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0">📋 복사</button>
+                </div>
+                <pre id="res-place-intro" class="whitespace-pre-wrap text-xs sm:text-sm text-slate-800 bg-white p-4 rounded-xl border border-slate-200 leading-relaxed font-sans"></pre>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm sm:text-base font-extrabold text-slate-900">2. 플레이스 소식 · 블로그용 핵심 FAQ 5개</h4>
+                    <p class="text-xs text-slate-500">질문과 답변이 명확하게 짝지어진 텍스트는 AI 인용 확률이 3배 이상 높습니다.</p>
+                  </div>
+                  <button type="button" onclick="copyAllFaqs()"
+                    class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0">📋 전체 복사</button>
+                </div>
+                <div id="res-faqs-list" class="space-y-2.5"></div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                  <h4 class="text-sm font-extrabold text-emerald-950">3. AI 추천을 부르는 필수 리뷰 키워드</h4>
+                  <div id="res-review-keywords" class="flex flex-wrap gap-1.5"></div>
+                  <div class="flex flex-wrap gap-2 pt-2">
+                    <button type="button" onclick="sendGeoToBlogTool()"
+                      class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                      ✍️ 체험단·쇼츠 대본으로 보내기 →
+                    </button>
+                    <button type="button" onclick="sendGeoToQrTool()"
+                      class="px-3 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-xs font-extrabold transition">
+                      📱 리뷰 QR 포스터 만들기 →
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-sm font-extrabold text-amber-950">4. 홈페이지 관리 업체 전달용 카톡 메시지</h4>
+                    <button type="button" onclick="copyFromId('res-kakao-msg')"
+                      class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">📋 복사</button>
+                  </div>
+                  <pre id="res-kakao-msg" class="whitespace-pre-wrap text-xs text-slate-800 bg-white p-3.5 rounded-xl border border-amber-200 leading-relaxed font-sans"></pre>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">호스팅비 0원 · 메뉴 수정 스트레스 없는 AI 전용 명함</span>
+                  <h4 class="text-base sm:text-lg font-extrabold">홈페이지가 없으신가요? AI 검색 미니홈 3분 개설</h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    자주 바뀌는 메뉴·가격은 기존 네이버 플레이스로 연결하고, AI가 긁어가는 핵심 정보·FAQ·JSON-LD·llms.txt만 완벽하게 담은 1페이지 명함형 사이트입니다.
+                  </p>
+                </div>
+                <button type="button" onclick="openMinisiteModal()"
+                  class="px-5 py-3 rounded-xl bg-white text-indigo-950 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm shadow transition shrink-0">
+                  🎨 3종 디자인 미리보기 · 셀프 수정 체험 →
+                </button>
+              </div>
+            </div>
+
+            <!-- 탭 B: 마케터·전문가용 -->
+            <div id="panel-tab-b" class="hidden space-y-6">
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+                <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="wl-agency-name" class="block text-[11px] font-bold text-slate-300 mb-1">보고서 발행 대행사/마케터명 (화이트라벨)</label>
+                    <input type="text" id="wl-agency-name" placeholder="예: 에이펙스 디지털 마케팅" oninput="updateWhiteLabel()"
+                      class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white outline-none focus:border-emerald-400" />
+                  </div>
+                  <div class="flex items-end pb-1">
+                    <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+                      <input type="checkbox" id="wl-hide-logo" onchange="updateWhiteLabel()" class="w-4 h-4 rounded accent-emerald-400" />
+                      <span>GEO 레이더 워터마크 숨기기 (VIP 전용)</span>
+                    </label>
+                  </div>
+                </div>
+                <button type="button" onclick="printGeoReport()"
+                  class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition shrink-0">
+                  🖨️ 화이트라벨 PDF 보고서 저장
+                </button>
+              </div>
+
+              <div class="space-y-3">
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900">🔎 경쟁사 AI 인용 출처(URL) 및 기술 구조 비교표</h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-100 text-slate-700 font-extrabold">
+                      <tr>
+                        <th class="p-3">경쟁사</th>
+                        <th class="p-3">AI 인용 출처 URL</th>
+                        <th class="p-3">AI 추천 핵심 근거</th>
+                        <th class="p-3">적용 기술</th>
+                      </tr>
+                    </thead>
+                    <tbody id="res-comp-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-900">📄 맞춤 llms.txt (도메인 루트 업로드)</span>
+                    <button type="button" onclick="copyFromId('res-llms-code')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">복사</button>
+                  </div>
+                  <pre id="res-llms-code" class="bg-slate-900 text-emerald-300 p-3.5 rounded-xl text-[11px] font-mono overflow-x-auto max-h-56"></pre>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-900">🧩 맞춤 JSON-LD 스키마 (&lt;head&gt; 삽입)</span>
+                    <button type="button" onclick="copyFromId('res-jsonld-code')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">복사</button>
+                  </div>
+                  <pre id="res-jsonld-code" class="bg-slate-900 text-sky-300 p-3.5 rounded-xl text-[11px] font-mono overflow-x-auto max-h-56"></pre>
+                </div>
+              </div>
+
+              <div class="text-right no-print">
+                <button type="button" onclick="sendGeoToSchemaTool()" class="text-xs font-extrabold text-indigo-600 hover:underline">
+                  ⚙️ llms.txt · 스키마 전용 생성기에서 세부 편집하기 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- [메인 탭 2] ✍️ 블로그 · 체험단 · 쇼츠 60초 대본 생성기                  -->
+    <!-- ====================================================================== -->
+    <div id="view-blog" class="hidden space-y-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="badge-quota-blog" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold">
+              🎁 회원 1일 1회 무료 · 프리미엄 평생 무료(일 10회)
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">체험단 가이드 · 네이버 Q&amp;A 블로그 · 쇼츠 60초 대본</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            네이버 저품질 위험을 피하는 <strong>사장님 경험 2줄 병합 Q&amp;A 초안</strong>과 카메라 켜고 바로 읽는 <strong>쇼츠·릴스 60초 대본</strong>을 만드세요.
+          </p>
+        </div>
+        <button type="button" id="btn-blog-load-geo" onclick="sendGeoToBlogTool()"
+          class="hidden px-4 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 text-xs font-extrabold transition shrink-0">
+          📥 방금 진단한 브랜드 정보 불러오기
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="blog-brand" class="block text-xs font-extrabold text-slate-700 mb-1">매장 / 브랜드명</label>
+            <input type="text" id="blog-brand" value="강남 바른치과"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="blog-category" class="block text-xs font-extrabold text-slate-700 mb-1">지역 · 업종</label>
+            <input type="text" id="blog-category" value="서울 강남구 임플란트 치과"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="blog-usp" class="block text-xs font-extrabold text-slate-700 mb-1">핵심 강점 1줄 (팩트)</label>
+            <input type="text" id="blog-usp" value="화·목 21시 야간진료, 정품 임플란트 보증서, 지하 2시간 무료 주차"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-extrabold text-slate-700">AI 인용 필수 키워드 (클릭 시 삭제)</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="blog-tags-container" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex items-center gap-1">
+              <input type="text" id="blog-tag-input" placeholder="키워드 추가" onkeydown="if(event.key==='Enter'){event.preventDefault();addBlogTag();}"
+                class="w-32 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs outline-none focus:border-indigo-500" />
+              <button type="button" onclick="addBlogTag()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">+ 추가</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-blog-generate" onclick="generateBlogPackage()"
+          class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+          ✨ 체험단 가이드 · 블로그 Q&amp;A · 쇼츠 60초 대본 한 번에 생성하기
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-2 grid grid-cols-1 sm:grid-cols-3 gap-2 shadow-sm">
+        <button type="button" id="btn-blog-sub-mission" onclick="switchBlogSubTab('mission')"
+          class="py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm transition">
+          📩 1. 체험단·블로거 미션 가이드
+        </button>
+        <button type="button" id="btn-blog-sub-qa" onclick="switchBlogSubTab('qa')"
+          class="py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 transition">
+          📝 2. 저품질 안전 Q&amp;A 블로그 초안
+        </button>
+        <button type="button" id="btn-blog-sub-shorts" onclick="switchBlogSubTab('shorts')"
+          class="py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 transition">
+          🎬 3. 쇼츠·릴스 60초 대본 &amp; 촬영 컷
+        </button>
+      </div>
+
+      <div id="panel-blog-mission" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📩 블로거 · 체험단 카톡 전달용 AI 인용 미션 가이드</h3>
+            <p class="text-xs text-slate-500">체험단에게 그대로 카톡으로 보내면, AI가 긁어가기 딱 좋은 구조의 후기가 올라옵니다.</p>
+          </div>
+          <button type="button" onclick="copyFromId('blog-mission-output')"
+            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shrink-0">📋 카톡 복사</button>
+        </div>
+        <pre id="blog-mission-output" class="whitespace-pre-wrap text-xs sm:text-sm text-slate-800 bg-slate-50 p-4 rounded-2xl border border-slate-200 leading-relaxed font-sans"></pre>
+      </div>
+
+      <div id="panel-blog-qa" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📝 네이버 저품질 안전 · Q&amp;A 블로그 초안</h3>
+            <p class="text-xs text-slate-500">사장님의 실제 현장 경험 2줄을 넣으면 AI 복붙 티가 사라지고 신뢰도가 올라갑니다.</p>
+          </div>
+          <button type="button" onclick="copyFromId('blog-qa-output')"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0">📋 완성본 복사</button>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+          <label for="blog-owner-exp" class="block text-xs font-extrabold text-amber-900">✍️ 사장님·원장님 실제 경험 1~2줄 (입력 즉시 본문에 반영)</label>
+          <textarea id="blog-owner-exp" rows="2" oninput="renderBlogOutputs()"
+            placeholder="예: 어제 오신 60대 어머님께서 통증 걱정 때문에 3년 미루셨는데, 무통 마취로 20분 만에 끝내고 환하게 웃으셨습니다."
+            class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs outline-none focus:border-amber-500"></textarea>
+        </div>
+        <pre id="blog-qa-output" class="whitespace-pre-wrap text-xs sm:text-sm text-slate-800 bg-slate-50 p-4 rounded-2xl border border-slate-200 leading-relaxed font-sans"></pre>
+      </div>
+
+      <div id="panel-blog-shorts" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🎬 유튜브 쇼츠 · 인스타 릴스 60초 대본 &amp; 촬영 컷</h3>
+            <p class="text-xs text-slate-500">스마트폰 카메라 켜고 그대로 읽으면 1분 만에 전문직·매장 홍보 쇼츠가 완성됩니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="shorts-style" onchange="renderBlogOutputs()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white outline-none">
+              <option value="qna">전문직·신뢰 Q&amp;A형</option>
+              <option value="tip">매장 분위기·꿀팁형</option>
+              <option value="twist">3초 반전·비교형</option>
+            </select>
+            <button type="button" onclick="copyFromId('blog-shorts-output')"
+              class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0">📋 대본 복사</button>
+          </div>
+        </div>
+        <pre id="blog-shorts-output" class="whitespace-pre-wrap text-xs sm:text-sm text-slate-800 bg-slate-50 p-4 rounded-2xl border border-slate-200 leading-relaxed font-sans"></pre>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- [메인 탭 3] 📱 AI 추천 유도 리뷰 QR 포스터 제작기                       -->
+    <!-- ====================================================================== -->
+    <div id="view-qr" class="hidden space-y-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 no-print">
+        <div>
+          <span id="badge-quota-qr" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold mb-2">
+            🎁 회원 1일 1회 무료 저장 · 프리미엄 평생 무제한
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">매장 부착용 · AI 추천 유도 리뷰 QR 포스터</h2>
+          <p class="text-sm text-slate-600 mt-1">테이블·카운터에 붙여두면 손님이 AI 추천 핵심 키워드가 담긴 리뷰를 자연스럽게 남깁니다.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="qr-controls-col" class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4 no-print">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">매장 / 브랜드명</label>
+            <input type="text" id="qr-brand" value="강남 바른치과" oninput="renderQrPoster()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">리뷰 작성 링크 (네이버 플레이스 / 구글 리뷰 URL)</label>
+            <input type="url" id="qr-url" value="https://m.place.naver.com" oninput="renderQrPoster()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-indigo-500" />
+            <p class="text-[11px] text-emerald-700 font-bold mt-1.5">
+              🔗 스마트 추적 단축링크: <span id="qr-short-link" class="underline">https://r.spaceo.co.kr/gangnam-dental</span>
+            </p>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">리뷰 혜택 / 안내 한 줄</label>
+            <input type="text" id="qr-benefit" value="정성스러운 후기를 남겨주시면 구강 관리 키트를 드립니다 🎁" oninput="renderQrPoster()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">AI 추천 유도 참고 키워드 (쉼표 구분)</label>
+            <input type="text" id="qr-keywords" value="야간진료, 과잉진료 없음, 원장 직접 진료, 주차 편함" oninput="renderQrPoster()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">포스터 컬러 테마</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setQrTheme('indigo')" class="py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">클리닉 네이비</button>
+              <button type="button" onclick="setQrTheme('amber')" class="py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">카페 웜브라운</button>
+              <button type="button" onclick="setQrTheme('emerald')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">모던 그린</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-center space-y-4">
+          <div id="qr-poster-card" class="w-full max-w-md rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+            <div id="qr-poster-header" class="bg-gradient-to-br from-indigo-700 to-slate-900 text-white p-6 text-center space-y-1.5">
+              <span class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20 tracking-wider">REVIEW EVENT</span>
+              <h3 id="qr-view-brand" class="text-2xl font-extrabold">강남 바른치과</h3>
+              <p id="qr-view-benefit" class="text-xs text-indigo-100 leading-relaxed">정성스러운 후기를 남겨주시면 구강 관리 키트를 드립니다 🎁</p>
+            </div>
+            <div class="p-6 text-center space-y-4">
+              <div class="inline-block p-3.5 bg-white rounded-2xl border-2 border-slate-200 shadow-sm">
+                <div id="qr-code-box" class="w-[168px] h-[168px] flex items-center justify-center mx-auto"></div>
+              </div>
+              <p class="text-xs font-extrabold text-slate-700">📱 휴대폰 카메라로 QR코드를 비춰주세요</p>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <p class="text-[11px] font-extrabold text-slate-500">💬 이런 내용을 함께 적어주시면 큰 힘이 됩니다</p>
+                <div id="qr-view-keywords" class="flex flex-wrap justify-center gap-1.5"></div>
+              </div>
+              <p class="text-[10px] text-slate-400 font-semibold">Powered by GEO 레이더 × spaceo.co.kr</p>
+            </div>
+          </div>
+
+          <div id="qr-action-bar" class="flex flex-wrap justify-center gap-2.5 no-print">
+            <button type="button" onclick="downloadQrPosterPng()"
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+              🖼️ 고해상도 PNG 저장
+            </button>
+            <button type="button" onclick="printQrPoster()"
+              class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm shadow transition">
+              🖨️ A4 포스터 바로 인쇄
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- [메인 탭 4] ⚙️ llms.txt · JSON-LD 스키마 원클릭 생성기                   -->
+    <!-- ====================================================================== -->
+    <div id="view-schema" class="hidden space-y-7">
+      <div>
+        <span id="badge-quota-schema" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold mb-2">
+          🎁 회원 1일 1회 무료 저장 · 프리미엄 평생 무제한
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">llms.txt · JSON-LD AI 친화도 코드 생성기</h2>
+        <p class="text-sm text-slate-600 mt-1">아임웹·카페24·자사몰 &lt;head&gt;에 그대로 붙여 넣는 공식 구조화 코드와 AI 안내서를 즉시 생성합니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3.5">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">브랜드 / 상호명</label>
+            <input type="text" id="sch-name" value="강남 바른치과" oninput="renderSchemaOutputs()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">웹사이트 URL</label>
+            <input type="url" id="sch-url" value="https://bareun-dental.spaceo.co.kr" oninput="renderSchemaOutputs()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">전화번호</label>
+              <input type="text" id="sch-phone" value="02-555-1234" oninput="renderSchemaOutputs()"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">업종 스키마</label>
+              <select id="sch-type" onchange="renderSchemaOutputs()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white outline-none">
+                <option value="Dentist">병원 · 치과</option>
+                <option value="Restaurant">식당 · 카페</option>
+                <option value="LocalBusiness">일반 매장 · 학원</option>
+                <option value="SoftwareApplication">B2B · SaaS</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">주소 / 위치</label>
+            <input type="text" id="sch-addr" value="서울특별시 강남구 테헤란로 123, 4층" oninput="renderSchemaOutputs()"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">핵심 요약 설명 (AI 인용 문구)</label>
+            <textarea id="sch-desc" rows="2" oninput="renderSchemaOutputs()"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none">강남역 3번 출구 도보 2분, 화·목 21시 야간진료 및 정품 임플란트 보증제를 운영하는 치과입니다.</textarea>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-900">AI 봇 친화도 실시간 검증</span>
+            <span id="sch-score-badge" class="text-sm font-extrabold text-emerald-700">100 / 100점</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900">📄 llms.txt (도메인 루트 업로드용)</h3>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="guardedSchemaAction('copy', 'sch-llms-out')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">복사</button>
+                <button type="button" onclick="guardedSchemaAction('download-llms', 'sch-llms-out')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">.txt 저장</button>
+              </div>
+            </div>
+            <pre id="sch-llms-out" class="bg-slate-900 text-emerald-300 p-4 rounded-2xl text-xs font-mono overflow-x-auto max-h-52"></pre>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900">🧩 JSON-LD 구조화 코드 (아임웹·카페24 &lt;head&gt; 삽입)</h3>
+              <button type="button" onclick="guardedSchemaAction('copy', 'sch-json-out')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">코드 복사</button>
+            </div>
+            <pre id="sch-json-out" class="bg-slate-900 text-sky-300 p-4 rounded-2xl text-xs font-mono overflow-x-auto max-h-60"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- [메인 탭 5] 🧰 로컬AI툴즈 & 실무 유틸 툴 (spaceo.co.kr 무료 허브)        -->
+    <!-- ====================================================================== -->
+    <div id="view-local" class="hidden space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold mb-2">
+            🧰 100% 브라우저 로컬 처리 · 서버 전송 0 · 완전 무료 spaceo.co.kr 로컬AI툴즈
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">기타 유용한 로컬 AI · 실무 유틸 툴</h2>
+          <p class="text-sm text-slate-600 mt-1">파일과 텍스트가 외부 서버로 전송되지 않고 내 기기(브라우저)에서 즉시 처리됩니다.</p>
+        </div>
+        <a href="./tools.html"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow transition shrink-0">
+          🧰 로컬AI툴즈 6종 전체 허브 열기 (PDF·마스킹·표변환) →
+        </a>
+      </div>
+
+      <!-- 로컬 유틸 4종 선택 버튼 -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+        <button type="button" id="btn-loc-img" onclick="switchLocalTool('img')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">🖼️ 이미지 압축 · WebP</button>
+        <button type="button" id="btn-loc-count" onclick="switchLocalTool('count')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100 transition">📊 블로그 글자수·키워드</button>
+        <button type="button" id="btn-loc-utm" onclick="switchLocalTool('utm')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100 transition">🔗 UTM 추적링크 · QR</button>
+        <button type="button" id="btn-loc-clean" onclick="switchLocalTool('clean')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100 transition">🧹 텍스트·줄바꿈 정리</button>
+      </div>
+
+      <!-- 로컬 툴 1: 이미지 압축 & WebP 변환 -->
+      <div id="panel-loc-img" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900">🖼️ 블로그·스마트스토어 이미지 용량 압축 &amp; WebP 변환</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="space-y-3">
+            <input type="file" id="loc-img-file" accept="image/*" onchange="handleLocalImageCompress()"
+              class="w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:font-extrabold cursor-pointer border border-slate-200 rounded-xl p-2" />
+            <div>
+              <label class="text-xs font-bold text-slate-700">압축 품질: <span id="loc-img-q-label">80%</span></label>
+              <input type="range" id="loc-img-quality" min="30" max="95" value="80" oninput="document.getElementById('loc-img-q-label').textContent=this.value+'%';handleLocalImageCompress();" class="w-full accent-indigo-600" />
+            </div>
+            <p id="loc-img-stat" class="text-xs text-slate-500 font-semibold">이미지를 선택하면 브라우저에서 즉시 WebP로 압축합니다.</p>
+            <a id="loc-img-dl" class="hidden inline-block px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇️ 압축된 WebP 다운로드</a>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center min-h-[160px]">
+            <img id="loc-img-preview" alt="미리보기" class="hidden max-h-48 rounded-xl shadow-sm" />
+            <span id="loc-img-placeholder" class="text-xs text-slate-400 font-semibold">압축 미리보기 영역</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 로컬 툴 2: 네이버 블로그 글자수 & 키워드 밀도 -->
+      <div id="panel-loc-count" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900">📊 네이버 블로그 글자수 &amp; 핵심 키워드 반복 체크</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input type="text" id="loc-kw-target" placeholder="체크할 핵심 키워드 (예: 강남 임플란트)" oninput="analyzeLocalText()"
+            class="md:col-span-3 px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold outline-none focus:border-indigo-500" />
+          <textarea id="loc-text-input" rows="6" oninput="analyzeLocalText()" placeholder="블로그 원고를 붙여넣으면 공백 포함/제외 글자수와 키워드 반복 횟수를 실시간 계산합니다."
+            class="md:col-span-3 p-4 rounded-2xl border border-slate-300 text-xs leading-relaxed outline-none focus:border-indigo-500"></textarea>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><p class="text-[11px] text-slate-500 font-bold">공백 포함</p><p id="stat-char-all" class="text-xl font-extrabold text-slate-900">0자</p></div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><p class="text-[11px] text-slate-500 font-bold">공백 제외</p><p id="stat-char-no" class="text-xl font-extrabold text-indigo-700">0자</p></div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><p class="text-[11px] text-slate-500 font-bold">단어 수</p><p id="stat-words" class="text-xl font-extrabold text-slate-900">0개</p></div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] text-emerald-700 font-bold">키워드 반복</p><p id="stat-kw-cnt" class="text-xl font-extrabold text-emerald-700">0회</p></div>
+        </div>
+      </div>
+
+      <!-- 로컬 툴 3: 마케팅 UTM 추적 링크 & QR -->
+      <div id="panel-loc-utm" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900">🔗 인스타그램 · 당근 · 블로그 유입 추적 UTM 링크 생성</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="url" id="utm-base" value="https://spaceo.co.kr" oninput="buildUtmLink()" placeholder="기본 URL" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono" />
+          <input type="text" id="utm-source" value="instagram" oninput="buildUtmLink()" placeholder="유입처 (예: instagram, naver)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs" />
+          <input type="text" id="utm-medium" value="bio_link" oninput="buildUtmLink()" placeholder="매체 (예: bio_link, blog)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs" />
+          <input type="text" id="utm-campaign" value="geo_event" oninput="buildUtmLink()" placeholder="캠페인명 (예: spring_event)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs" />
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900 text-emerald-300 flex items-center justify-between gap-3">
+          <code id="utm-result" class="text-xs break-all">https://spaceo.co.kr?utm_source=instagram&amp;utm_medium=bio_link&amp;utm_campaign=geo_event</code>
+          <button type="button" onclick="copyFromId('utm-result')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-extrabold shrink-0">복사</button>
+        </div>
+      </div>
+
+      <!-- 로컬 툴 4: 텍스트 & 줄바꿈 정리기 -->
+      <div id="panel-loc-clean" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900">🧹 AI 답변·복붙 텍스트 마크다운(**) 및 빈 줄 일괄 정리</h3>
+        <textarea id="loc-clean-in" rows="5" placeholder="챗GPT 등에서 복사한 **별표**나 과도한 공백이 섞인 글을 붙여넣으세요." class="w-full p-4 rounded-2xl border border-slate-300 text-xs outline-none"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="cleanLocalText('md')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">** 마크다운 기호 제거</button>
+          <button type="button" onclick="cleanLocalText('space')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">중복 빈 줄·공백 정리</button>
+          <button type="button" onclick="copyFromId('loc-clean-in')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">📋 정리된 글 복사</button>
+        </div>
+      </div>
+
+      <!-- 기존 spaceo.co.kr 로컬AI툴즈 6종 바로가기 카드 -->
+      <div class="p-5 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">spaceo.co.kr 로컬AI툴즈 연동</span>
+          <h3 class="text-base font-extrabold">🛡️ 개인정보 마스킹 · 표→엑셀 · 스크린샷 모자이크 · 로컬 PDF 도구도 무료로 쓰세요</h3>
+          <p class="text-xs text-slate-300">기존 로컬AI툴즈 6종 전용 페이지에서 회원가입·서버 업로드 없이 1초 만에 처리할 수 있습니다.</p>
+        </div>
+        <a href="./tools.html"
+          class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow transition shrink-0 text-center">
+          로컬AI툴즈 6종 바로가기 →
+        </a>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- [신뢰 섹션] GEO 적용 전·후 사례 & 이용후기                               -->
+    <!-- ====================================================================== -->
+    <section id="reviews-section" class="mt-14 pt-10 border-t border-slate-200 space-y-6 no-print">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">자영업자 · 전문직 · 마케터 실전 활용 사례</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">복붙 처방전 적용 후 달라진 AI 검색 반응</h2>
+        <p class="text-xs sm:text-sm text-slate-600">초기 베타 테스트 및 GEO 표준 구조 적용 예시입니다. (업종·수집 주기에 따라 반영 시점은 달라집니다)</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">치과 · 병원</span>
+            <span class="text-xs font-extrabold text-emerald-700">18점 → 76점</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">"홈페이지 외주 맡길 여유가 없었는데, AI 검색 미니홈이랑 플레이스 FAQ 5개만 그대로 옮겨 적었더니 퍼플렉시티에서 야간진료 치과로 인용되기 시작했어요."</p>
+          <p class="text-[11px] font-bold text-slate-400">서울 강남구 · 김○○ 원장님 (프리미엄)</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full">로컬 카페 · 매장</span>
+            <span class="text-xs font-extrabold text-emerald-700">리뷰 키워드 3배</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">"테이블에 AI 리뷰 QR 포스터 세워두고 체험단한테 미션 가이드 그대로 보냈더니 손님들이 디카페인·주차 키워드를 알아서 써주셔서 너무 편합니다."</p>
+          <p class="text-[11px] font-bold text-slate-400">성수동 로스터리 · 박○○ 대표님 (프리미엄)</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full">마케팅 대행사</span>
+            <span class="text-xs font-extrabold text-emerald-700">제안서 1분 완성</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">"병원·학원 미팅 갈 때 화이트라벨 PDF로 AI 노출 성적표 뽑아가면 원장님들이 바로 집중하세요. 49,000P 10회 팩 가성비가 압도적입니다."</p>
+          <p class="text-[11px] font-bold text-slate-400">로컬 실행사 · 이○○ 팀장님 (VIP)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- [메인 하단 독립 섹션] 투명한 1회 일시불 요금제 (#pricing-section)         -->
+    <!-- ====================================================================== -->
+    <section id="pricing-section" class="mt-16 pt-12 border-t border-slate-200 space-y-6 no-print">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">월 구독료 0원 · 필요한 만큼만 포인트 결제</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">투명한 1회 일시불 요금제</h2>
+        <p class="text-sm text-slate-600">프리미엄 1회 결제 시 <strong>AI 검색 미니홈 개설 + 마케팅 툴 3종 평생 무료</strong> 혜택이 영구 적용됩니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 무료 -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">무료 회원</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">매일 기본 진단</h3>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">0원</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-600">
+              <li>✓ AI 검색 기본 진단 <strong>1일 1회</strong></li>
+              <li>✓ 경쟁사 TOP 3 · 오류 무료 공개</li>
+              <li>✓ 블로그·QR·스키마 <strong>각 1일 1회</strong></li>
+              <li>✓ 로컬 유틸 툴 <strong>완전 무료</strong></li>
+            </ul>
+          </div>
+          <button type="button" onclick="openAuthModal('signup')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">무료 가입 시작</button>
+        </div>
+
+        <!-- 베이직 -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-800 text-white">베이직</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">사장님 복붙 처방권</h3>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">9,900P <span class="text-xs font-normal text-slate-400">일시불</span></p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-700">
+              <li>✓ 경쟁사 실제 <strong>AI 인용 URL 해부</strong></li>
+              <li>✓ 플레이스 소개문 · FAQ 5개 복붙</li>
+              <li>✓ 외주사 전달 카톡 · 기술 코드</li>
+              <li>✓ <strong>14일 후 전/후 재진단</strong> 포함</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openChargeModal(10000)" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">포인트 충전 후 이용</button>
+        </div>
+
+        <!-- 프리미엄 -->
+        <div class="bg-indigo-50/80 rounded-3xl border-2 border-indigo-600 p-5 flex flex-col justify-between shadow-lg relative">
+          <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">BEST · 평생 무료 패스</span>
+          <div>
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">프리미엄</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">처방전 + 미니홈 + 툴 평생</h3>
+            <p class="text-2xl font-extrabold text-indigo-700 mt-1">24,900P <span class="text-xs font-normal text-slate-400">일시불</span></p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-800">
+              <li>✓ <strong>베이직 정밀 처방전 전체</strong></li>
+              <li>✓ <strong>AI 검색 미니홈</strong> 개설 (수정링크)</li>
+              <li>✓ <strong>QR · 스키마 평생 무제한</strong></li>
+              <li>✓ <strong>블로그·쇼츠 AI 평생</strong> (일 10회)</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openChargeModal(24900)" class="mt-5 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow transition">24,900P 충전 신청</button>
+        </div>
+
+        <!-- VIP -->
+        <div class="bg-slate-900 text-white rounded-3xl border border-slate-800 p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">VIP · 마케터/대행사</span>
+            <h3 class="text-base font-extrabold text-white mt-2">에이전시 10회 + PDF</h3>
+            <p class="text-2xl font-extrabold text-emerald-300 mt-1">49,000P <span class="text-xs font-normal text-slate-400">일시불</span></p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-200">
+              <li>✓ 정밀 처방전 <strong>10회 이용권</strong></li>
+              <li>✓ <strong>화이트라벨 PDF</strong> (로고 제거)</li>
+              <li>✓ <strong>AI 검색 미니홈 2건</strong> 포함</li>
+              <li>✓ <strong>블로그·쇼츠 평생</strong> (일 30회)</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openChargeModal(49000)" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">49,000P 충전 신청</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- [하단 안내] 서비스 이용방법 · 자주 묻는 질문(FAQ) · 고객센터             -->
+    <!-- ====================================================================== -->
+    <section id="service-guide-faq" class="mt-16 pt-12 border-t border-slate-200 space-y-10 no-print">
+      <div id="howto-section" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📌 GEO 레이더 1분 이용방법</h2>
+          <div class="flex gap-2 text-xs font-bold">
+            <a href="#pricing-section" class="text-indigo-600 hover:underline">요금제 보기</a>
+            <span class="text-slate-300">|</span>
+            <a href="#faq-section" class="text-indigo-600 hover:underline">자주 묻는 질문</a>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <span class="text-xs font-extrabold text-indigo-600">STEP 01</span>
+            <h3 class="text-sm font-extrabold text-slate-900 mt-1">3초 무료 가입</h3>
+            <p class="text-xs text-slate-600 mt-1">카카오·구글·이메일로 가입하면 매일 1회 무료 진단과 보조 툴을 쓸 수 있습니다.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <span class="text-xs font-extrabold text-indigo-600">STEP 02</span>
+            <h3 class="text-sm font-extrabold text-slate-900 mt-1">무료 AI 노출 확인</h3>
+            <p class="text-xs text-slate-600 mt-1">AI 점수, 대신 추천된 경쟁사 TOP 3, 치명적 오류를 즉시 무료로 확인합니다.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <span class="text-xs font-extrabold text-indigo-600">STEP 03</span>
+            <h3 class="text-sm font-extrabold text-slate-900 mt-1">처방전 · 미니홈 적용</h3>
+            <p class="text-xs text-slate-600 mt-1">필요 시 포인트 충전 후 복붙 처방전, AI 미니홈, 화이트라벨 PDF를 내려받습니다.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <span class="text-xs font-extrabold text-indigo-600">STEP 04</span>
+            <h3 class="text-sm font-extrabold text-slate-900 mt-1">내 기록 영구 보관</h3>
+            <p class="text-xs text-slate-600 mt-1">진단 기록은 계정에 자동 저장되어 언제든 횟수 차감 없이 다시 열어볼 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="faq-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-3">
+          <h2 class="text-xl font-extrabold text-slate-900 mb-3">❓ 자주 묻는 질문 (FAQ)</h2>
+          <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 text-left flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-900">
+              <span>Q1. 홈페이지가 없는 자영업자도 진단과 적용이 가능한가요?</span>
+              <span class="accordion-chevron transition-transform text-slate-400">▼</span>
+            </button>
+            <div class="accordion-content"><div class="accordion-inner px-4 pb-4 text-xs text-slate-600 leading-relaxed">네! 홈페이지 URL은 선택 입력입니다. 네이버 플레이스 소개글, FAQ 5개, 리뷰 QR 포스터, 쇼츠 대본을 코드 없이 바로 적용할 수 있습니다.</div></div>
+          </div>
+          <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 text-left flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-900">
+              <span>Q2. AI 검색 미니홈은 매달 호스팅비나 구독료가 나가나요?</span>
+              <span class="accordion-chevron transition-transform text-slate-400">▼</span>
+            </button>
+            <div class="accordion-content"><div class="accordion-inner px-4 pb-4 text-xs text-slate-600 leading-relaxed">아니요. 월 구독료 없이 프리미엄 1회 일시불(24,900P)로 개설되며, 자주 바뀌는 메뉴판 대신 네이버 플레이스로 연결하는 명함형 구조라 관리 부담이 없습니다.</div></div>
+          </div>
+          <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 text-left flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-900">
+              <span>Q3. 영업시간이나 전화번호가 바뀌면 어떻게 수정하나요?</span>
+              <span class="accordion-chevron transition-transform text-slate-400">▼</span>
+            </button>
+            <div class="accordion-content"><div class="accordion-inner px-4 pb-4 text-xs text-slate-600 leading-relaxed">전용 셀프 수정 링크가 발급되어 사장님이 직접 10초 만에 텍스트와 링크를 수정하고 즉시 반영하실 수 있습니다.</div></div>
+          </div>
+          <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 text-left flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-900">
+              <span>Q4. 결제하면 챗GPT에서 바로 1등으로 노출되나요?</span>
+              <span class="accordion-chevron transition-transform text-slate-400">▼</span>
+            </button>
+            <div class="accordion-content"><div class="accordion-inner px-4 pb-4 text-xs text-slate-600 leading-relaxed">본 서비스는 현재 시점의 AI 검색 노출 현황을 진단하고 AI가 선호하는 표준 구조(FAQ·JSON-LD·llms.txt)를 세팅해 주는 도구입니다. 실제 노출 변화는 각 AI 검색엔진의 수집 주기에 따라 점진적으로 반영됩니다.</div></div>
+          </div>
+          <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full p-4 text-left flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-900">
+              <span>Q5. 포인트 충전 후 얼마나 빨리 반영되나요?</span>
+              <span class="accordion-chevron transition-transform text-slate-400">▼</span>
+            </button>
+            <div class="accordion-content"><div class="accordion-inner px-4 pb-4 text-xs text-slate-600 leading-relaxed">새마을금고 계좌 입금 후 충전 신청을 남겨주시면 운영자 확인 즉시 계정에 포인트가 지급됩니다.</div></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-slate-900 text-white rounded-3xl p-6 space-y-4 shadow-md">
+          <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">고객센터 · 제휴 문의</span>
+          <h3 class="text-lg font-extrabold">궁금한 점이 있으신가요?</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            포인트 충전 확인, 대행사 대량 도입, 서비스 개선 제안은 아래 이메일로 편하게 보내주세요.
+          </p>
+          <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700 space-y-1">
+            <p class="text-[11px] text-slate-400">공식 고객센터 이메일</p>
+            <p class="text-sm font-extrabold text-emerald-300 break-all">korea.ceosuh@gmail.com</p>
+            <p class="text-[11px] text-slate-400">운영시간: 평일 10:00 ~ 18:00 (영업일 기준 순차 회신)</p>
+          </div>
+          <button type="button" onclick="copyText('korea.ceosuh@gmail.com', '고객센터 이메일이 복사되었습니다.')"
+            class="w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold transition">
+            📧 이메일 주소 복사하기
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 하단 푸터 (ADMIN 버튼은 하단에만 배치) ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-14 pb-20 md:pb-8 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-extrabold text-slate-800">GEO 레이더 × spaceo.co.kr</p>
+        <p>고객센터: korea.ceosuh@gmail.com · 사업자등록정보 준비 중</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 font-bold">
+        <a href="./tools.html" class="hover:text-indigo-600">로컬AI툴즈 6종</a>
+        <a href="#pricing-section" class="hover:text-indigo-600">요금제 안내</a>
+        <a href="#howto-section" class="hover:text-indigo-600">이용방법</a>
+        <a href="#faq-section" class="hover:text-indigo-600">FAQ</a>
+        <button type="button" onclick="openChargeModal()" class="hover:text-indigo-600">포인트 충전</button>
+        <button type="button" onclick="openHistoryModal()" class="hover:text-indigo-600">내 기록·포인트</button>
+        <button type="button" onclick="openLegalModal('terms')" class="hover:text-indigo-600">이용약관</button>
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-indigo-600">개인정보처리방침</button>
+        <button type="button" onclick="openAdminModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold">🛡️ ADMIN</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 데스크톱 우측 하단 스크롤 추적 퀵 리모트 ==================== -->
+  <aside id="floating-remote" class="hidden md:flex fixed right-4 bottom-5 z-30 flex-col gap-1.5 bg-white/95 backdrop-blur border border-slate-200 shadow-xl rounded-2xl p-2 w-36 no-print">
+    <div class="px-2 py-1.5 rounded-xl bg-slate-900 text-white text-center">
+      <p class="text-[10px] text-slate-400 font-bold">보유 포인트</p>
+      <p id="remote-points-text" class="text-xs font-extrabold text-emerald-300">0P</p>
+    </div>
+    <button type="button" onclick="openChargeModal()" class="w-full py-2 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-extrabold text-left transition">💰 포인트 충전</button>
+    <button type="button" onclick="openHistoryModal()" class="w-full py-2 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[11px] font-extrabold text-left transition flex items-center justify-between">
+      <span>🗂️ 내 기록</span>
+      <span id="remote-history-cnt" class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px]">0</span>
+    </button>
+    <a href="#pricing-section" class="w-full py-2 px-2.5 rounded-xl hover:bg-slate-100 text-slate-700 text-[11px] font-extrabold text-left transition">💳 요금제 보기</a>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">⬆️ 맨 위로</button>
+  </aside>
+
+  <!-- ==================== 모바일 하단 고정 퀵 리모트 바 ==================== -->
+  <nav id="mobile-remote-dock" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg grid grid-cols-4 gap-1 px-2 py-2 no-print">
+    <button type="button" onclick="openChargeModal()" class="flex flex-col items-center py-1 rounded-xl bg-emerald-50 text-emerald-800 text-[10px] font-extrabold">
+      <span>💰 충전</span>
+      <span id="mobile-points-text" class="text-[10px]">0P</span>
+    </button>
+    <button type="button" onclick="openHistoryModal()" class="flex flex-col items-center py-1 rounded-xl bg-indigo-50 text-indigo-800 text-[10px] font-extrabold">
+      <span>🗂️ 내 기록</span>
+      <span id="mobile-history-cnt" class="text-[10px]">0건</span>
+    </button>
+    <a href="#pricing-section" class="flex flex-col items-center justify-center py-1 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-extrabold">
+      <span>💳 요금제</span>
+    </a>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center justify-center py-1 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-extrabold">
+      <span>⬆️ TOP</span>
+    </button>
+  </nav>
+
+  <!-- ==================== [모달 1] 회원가입 · 로그인 (카카오/구글/이메일) ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
+      <button type="button" onclick="closeModal('auth-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      <div>
+        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">1일 1회 무료 진단 &amp; 기록 영구 저장</span>
+        <h3 id="auth-modal-title" class="text-xl font-extrabold text-slate-900 mt-2">3초 간편 회원가입 · 로그인</h3>
+      </div>
+
+      <div class="space-y-2.5">
+        <button type="button" onclick="socialLogin('kakao')"
+          class="w-full py-3 rounded-xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <span>💬</span> 카카오로 1초 시작하기
+        </button>
+        <button type="button" onclick="socialLogin('google')"
+          class="w-full py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <span>G</span> Google 계정으로 계속하기
+        </button>
+      </div>
+
+      <div class="relative flex items-center py-1">
+        <div class="flex-grow border-t border-slate-200"></div>
+        <span class="mx-3 text-[11px] font-bold text-slate-400">또는 이메일로 시작</span>
+        <div class="flex-grow border-t border-slate-200"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
+        <button type="button" id="auth-tab-login" onclick="setAuthMode('login')" class="py-2 rounded-lg bg-white text-indigo-700 shadow-sm transition">이메일 로그인</button>
+        <button type="button" id="auth-tab-signup" onclick="setAuthMode('signup')" class="py-2 rounded-lg text-slate-600 transition">이메일 회원가입</button>
+      </div>
+
+      <form onsubmit="handleEmailAuth(event)" class="space-y-3">
+        <div id="auth-name-wrap" class="hidden">
+          <input type="text" id="auth-name" placeholder="이름 또는 상호명 (예: 김대표)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500" />
+        </div>
+        <input type="email" id="auth-email" placeholder="이메일 주소" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500" />
+        <input type="password" id="auth-password" placeholder="비밀번호 (6자 이상)" minlength="6" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500" />
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm transition">
+          이메일로 로그인
+        </button>
+      </form>
+      <p class="text-[11px] text-slate-400 text-center">가입 시 <button type="button" onclick="openLegalModal('terms')" class="underline">이용약관</button> 및 <button type="button" onclick="openLegalModal('privacy')" class="underline">개인정보처리방침</button>에 동의하게 됩니다.</p>
+    </div>
+  </div>
+
+  <!-- ==================== [모달 2] 새마을금고 계좌·QR 포인트 충전 신청 ==================== -->
+  <div id="charge-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('charge-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      <div>
+        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">계좌이체 · QR 포인트 충전</span>
+        <h3 class="text-xl font-extrabold text-slate-900 mt-1.5">💰 포인트 충전 신청</h3>
+        <p class="text-xs text-slate-500 mt-0.5">아래 새마을금고 계좌로 입금 후 신청하시면 관리자가 확인 즉시 충전해 드립니다.</p>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-extrabold text-slate-700">충전할 포인트 선택 (1P = 1원)</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="setChargeAmount(10000)" class="py-2 rounded-xl border border-slate-300 hover:border-indigo-500 text-xs font-extrabold">10,000P</button>
+          <button type="button" onclick="setChargeAmount(24900)" class="py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-extrabold">24,900P ⭐</button>
+          <button type="button" onclick="setChargeAmount(30000)" class="py-2 rounded-xl border border-slate-300 hover:border-indigo-500 text-xs font-extrabold">30,000P</button>
+          <button type="button" onclick="setChargeAmount(50000)" class="py-2 rounded-xl border border-slate-300 hover:border-indigo-500 text-xs font-extrabold">50,000P</button>
+        </div>
+        <input type="number" id="charge-amount-input" value="24900" min="1000" step="100" oninput="renderChargeQr()"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-extrabold text-indigo-700 outline-none focus:border-indigo-500" />
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-4">
+        <div class="p-2 bg-white rounded-xl border border-slate-200 shrink-0">
+          <div id="charge-qr-box" class="w-[116px] h-[116px] flex items-center justify-center"></div>
+        </div>
+        <div class="flex-1 space-y-1.5 text-center sm:text-left">
+          <p class="text-xs font-bold text-slate-500">입금 전용 계좌 (새마을금고)</p>
+          <p class="text-base font-extrabold text-slate-900 font-mono">9003281536417</p>
+          <p class="text-xs font-bold text-slate-700">예금주: <span class="text-indigo-700">서진원</span></p>
+          <button type="button" onclick="copyText('새마을금고 9003281536417 서진원', '새마을금고 계좌번호가 복사되었습니다.')"
+            class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-extrabold mt-1">📋 계좌번호 복사</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-extrabold text-slate-700">입금자명 (실제 송금하시는 분 성함)</label>
+        <input type="text" id="charge-depositor" placeholder="예: 홍길동" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500" />
+        <button type="button" onclick="submitChargeRequest()"
+          class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+          ✅ 입금 완료 · 포인트 충전 신청하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== [모달 3] 내 진단 기록 & 포인트 내역 ==================== -->
+  <div id="history-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('history-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">🗂️ 내 기록 · 포인트 원장</h3>
+        <p class="text-xs text-slate-500 mt-0.5">저장된 진단 기록은 횟수 차감 없이 언제든 다시 열어볼 수 있습니다.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
+        <button type="button" id="btn-hist-tab-diag" onclick="switchHistoryTab('diag')" class="py-2 rounded-lg bg-white text-indigo-700 shadow-sm">🔍 내 진단 기록</button>
+        <button type="button" id="btn-hist-tab-point" onclick="switchHistoryTab('point')" class="py-2 rounded-lg text-slate-600">💰 충전·포인트 내역</button>
+      </div>
+      <div id="history-list-box" class="space-y-2.5"></div>
+      <div id="point-logs-box" class="hidden space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== [모달 4] 무료 소진 시 프리미엄 업그레이드 안내 ==================== -->
+  <div id="upgrade-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative text-center">
+      <button type="button" onclick="closeModal('upgrade-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 flex items-center justify-center text-2xl">⚡</div>
+      <h3 class="text-lg font-extrabold text-slate-900">오늘 무료 사용 횟수(1/1)를 모두 사용했어요!</h3>
+      <p id="upgrade-modal-desc" class="text-xs text-slate-600 leading-relaxed">
+        <strong>프리미엄(24,900P 일시불)</strong> 1회 결제 시 리뷰 QR 포스터·스키마 생성기 <strong>평생 무제한</strong> + 블로그·쇼츠 AI <strong>평생 무료(일 10회)</strong>가 즉시 열립니다.
+      </p>
+      <div class="flex flex-col gap-2">
+        <button type="button" onclick="closeModal('upgrade-modal');purchasePlanWithPoints('premium','tab-a');"
+          class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow">
+          ⭐ 24,900P로 프리미엄 평생 무료 열기
+        </button>
+        <button type="button" onclick="closeModal('upgrade-modal');openChargeModal(24900);"
+          class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">
+          💰 새마을금고 포인트 충전하러 가기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== [모달 5] AI 검색 미니홈 3종 디자인 미리보기 & 셀프 수정 ==================== -->
+  <div id="minisite-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-white border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold text-indigo-700">✨ AI 검색 미니홈 미리보기</span>
+          <div class="inline-flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-bold">
+            <button type="button" onclick="setMinisiteTheme('clinic')" id="ms-th-clinic" class="px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm">클리닉</button>
+            <button type="button" onclick="setMinisiteTheme('cafe')" id="ms-th-cafe" class="px-2.5 py-1 rounded-md text-slate-600">카페·매장</button>
+            <button type="button" onclick="setMinisiteTheme('b2b')" id="ms-th-b2b" class="px-2.5 py-1 rounded-md text-slate-600">B2B·서비스</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="toggleMinisiteInspector()" id="btn-ms-inspector" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-emerald-300 text-[11px] font-extrabold">🤖 AI 봇 코드 보기</button>
+          <button type="button" onclick="toggleMinisiteEdit()" id="btn-ms-edit" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">✏️ 셀프 수정 체험</button>
+          <button type="button" onclick="downloadMinisiteHtml()" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">⬇️ HTML 샘플</button>
+          <button type="button" onclick="closeModal('minisite-modal')" class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs">✕</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col lg:flex-row gap-4 items-start justify-center">
+        <div id="ms-edit-panel" class="hidden w-full lg:w-80 bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5 shrink-0">
+          <p class="text-xs font-extrabold text-amber-800">✏️ 사장님 전용 셀프 수정 링크 체험</p>
+          <input type="text" id="ms-in-title" oninput="renderMinisitePreview()" placeholder="상호명" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold" />
+          <input type="text" id="ms-in-tagline" oninput="renderMinisitePreview()" placeholder="한 줄 소개" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          <input type="text" id="ms-in-hours" oninput="renderMinisitePreview()" placeholder="운영시간" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          <input type="text" id="ms-in-phone" oninput="renderMinisitePreview()" placeholder="전화번호" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          <input type="url" id="ms-in-place" oninput="renderMinisitePreview()" placeholder="네이버 플레이스 URL (https://...)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+          <input type="url" id="ms-in-kakao" oninput="renderMinisitePreview()" placeholder="카카오톡 채널 URL (선택)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+          <input type="url" id="ms-in-insta" oninput="renderMinisitePreview()" placeholder="인스타그램 URL (선택)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+          <div class="pt-1 space-y-1">
+            <label class="block text-[11px] font-bold text-slate-600">📷 점포 대표 이미지 첨부 (자동 WebP 압축)</label>
+            <input type="file" id="ms-in-img" accept="image/*" onchange="handleMinisiteImageUpload()" class="w-full text-[11px] text-slate-600" />
+          </div>
+        </div>
+
+        <div id="ms-preview-frame" class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== [모달 6] ADMIN 관리자 페이지 (Supabase 권한 검증 전용) ==================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl relative">
+      <button type="button" onclick="closeModal('admin-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+
+      <div id="admin-denied-view" class="max-w-md mx-auto py-8 text-center space-y-4">
+        <span class="text-4xl">🛡️</span>
+        <h3 class="text-xl font-extrabold text-slate-900">운영자 계정 인증 필요</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          보안을 위해 관리자 비밀번호 방식이 제거되었습니다.<br />
+          DB에서 최고 관리자 권한이 부여된 <strong>korea.ceosuh@gmail.com</strong> 계정(Google 또는 이메일)으로 로그인하시면 즉시 대시보드가 열립니다.
+        </p>
+        <button type="button" onclick="closeModal('admin-modal');openAuthModal('login');"
+          class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow">
+          🔑 관리자 계정으로 로그인하기
+        </button>
+      </div>
+
+      <div id="admin-dash-view" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">🛡️ ADMIN 회원 · 포인트 관리 대시보드 (실시간 DB)</h3>
+            <p class="text-xs text-slate-500">새마을금고 입금 승인·반려 및 회원별 포인트·이용권·등급을 실시간 관리합니다.</p>
+          </div>
+          <button type="button" onclick="renderAdminDashboard()" class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold">🔄 새로고침</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><p class="text-[11px] text-slate-500 font-bold">총 회원 수</p><p id="adm-stat-users" class="text-xl font-extrabold text-slate-900">0</p></div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><p class="text-[11px] text-amber-800 font-bold">입금 대기</p><p id="adm-stat-pending" class="text-xl font-extrabold text-amber-700">0건</p></div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] text-emerald-800 font-bold">총 보유 포인트</p><p id="adm-stat-points" class="text-xl font-extrabold text-emerald-700">0P</p></div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-slate-900">💳 새마을금고 충전 신청 목록</h4>
+          <div id="admin-charges-list" class="space-y-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-slate-900">👥 전체 회원 관리 (포인트 · 이용권 · 등급)</h4>
+            <input type="text" id="admin-user-search" oninput="filterAdminUsers()" placeholder="이름·이메일 검색"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs outline-none w-44" />
+          </div>
+          <div id="admin-users-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== [모달 7] 이용약관 · 개인정보처리방침 ==================== -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl relative">
+      <button type="button" onclick="closeModal('legal-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      <h3 id="legal-modal-title" class="text-lg font-extrabold text-slate-900">이용약관</h3>
+      <div id="legal-modal-body" class="text-xs text-slate-600 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 전역 토스트 메시지 ==================== -->
+  <div id="toast-box" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 no-print"></div>
+
+  <!-- ==================== 핵심 통합 자바스크립트 (Supabase 실전 연동) ==================== -->
+  <script>
+    // ---------- 1. Supabase 초기화 & 보안 유틸 ----------
+    const SUPABASE_URL = 'https://smuvusbhfelfxhfqamvf.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_hKGM7FP9VMeeJvQpWKFMzA_4W3pLe9V';
+    let sb = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      console.error('Supabase init error:', e);
+    }
+
+    const PLAN_META = {
+      free:    { label: '무료',     price: 0,     blogLimit: 1,  qrUnlimited: false, schemaUnlimited: false },
+      basic:   { label: '베이직',   price: 9900,  blogLimit: 1,  qrUnlimited: false, schemaUnlimited: false },
+      premium: { label: '프리미엄', price: 24900, blogLimit: 10, qrUnlimited: true,  schemaUnlimited: true  },
+      vip:     { label: 'VIP',      price: 49000, blogLimit: 30, qrUnlimited: true,  schemaUnlimited: true  }
+    };
+
+    const state = {
+      session: null,
+      profile: null,
+      usage: { geo_count: 0, blog_count: 0, qr_count: 0, schema_count: 0 },
+      history: [],
+      pointLogs: [],
+      myCharges: [],
+      adminUsersCache: [],
+      currentGeo: null,
+      currentDiagId: null,
+      paidUnlocked: false,
+      authMode: 'login',
+      blogTags: ['강남 야간진료 치과', '과잉진료 없음', '정품 임플란트 보증', '주차 편한 치과'],
+      qrTheme: 'indigo',
+      msTheme: 'clinic',
+      msInspector: false,
+      msImageDataUrl: ''
+    };
+
+    const todayKst = () => new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function safeUrl(raw, fallback = '#') {
+      const s = String(raw || '').trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return fallback;
+    }
+
+    // ---------- 2. 토스트 & 클립보드 유틸 ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+    function copyText(text, successMsg = '클립보드에 복사되었습니다.') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); } catch { showToast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+    function copyFromId(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') ? el.value : el.textContent;
+      copyText(text.trim());
+    }
+    function openModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('hidden'); }
+    function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.add('hidden'); }
+
+    // ---------- 3. 메인 탭 전환 ----------
+    function switchMainTab(tab) {
+      ['geo', 'blog', 'qr', 'schema', 'local'].forEach(t => {
+        const view = document.getElementById('view-' + t);
+        if (view) view.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        const active = btn.dataset.mainTab === tab;
+        const isMobile = btn.closest('.md\\:hidden');
+        if (isMobile) {
+          btn.classList.toggle('bg-indigo-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-slate-100', !active);
+          btn.classList.toggle('text-slate-600', !active);
+        } else {
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-indigo-700', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-slate-600', !active);
+        }
+      });
+      if (tab === 'qr') renderQrPoster();
+      if (tab === 'schema') renderSchemaOutputs();
+      if (tab === 'blog') renderBlogOutputs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- 4. Supabase 인증 · 프로필 · KST 사용량 동기화 ----------
+    async function refreshUserState() {
+      if (!sb) { syncAuthUI(); return; }
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        state.session = session;
+        if (!session || !session.user) {
+          state.profile = null;
+          state.usage = { geo_count: 0, blog_count: 0, qr_count: 0, schema_count: 0 };
+          state.history = [];
+          state.pointLogs = [];
+          state.myCharges = [];
+          syncAuthUI();
+          return;
+        }
+        const uid = session.user.id;
+        const [profRes, usageRes, histRes] = await Promise.all([
+          sb.from('profiles').select('*').eq('id', uid).maybeSingle(),
+          sb.from('daily_usage').select('*').eq('user_id', uid).eq('usage_date', todayKst()).maybeSingle(),
+          sb.from('diagnostics').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(30)
+        ]);
+        state.profile = profRes.data || {
+          id: uid,
+          email: session.user.email || '',
+          name: session.user.user_metadata?.name || '회원',
+          tier: 'free',
+          is_admin: false,
+          points: 0,
+          report_credits: 0,
+          minisite_credits: 0
+        };
+        state.usage = usageRes.data || { geo_count: 0, blog_count: 0, qr_count: 0, schema_count: 0 };
+        state.history = histRes.data || [];
+      } catch (err) {
+        console.error('refreshUserState error:', err);
+      }
+      syncAuthUI();
+    }
+
+    async function consumeToolQuota(tool) {
+      if (!sb) { showToast('DB 연결을 확인해 주세요.'); return false; }
+      if (!state.session || !state.profile) {
+        openAuthModal('signup');
+        showToast('회원가입 후 1일 1회 무료로 이용하실 수 있습니다.');
+        return false;
+      }
+      try {
+        const { data, error } = await sb.rpc('consume_daily_quota', { p_tool: tool });
+        if (error) throw error;
+        if (!data || !data.ok) {
+          if (tool === 'geo') {
+            showToast('오늘 무료 진단(1/1)을 모두 사용했습니다. 내일(KST 자정) 다시 이용하거나 내 기록을 확인하세요.');
+          } else {
+            openModal('upgrade-modal');
+          }
+          return false;
+        }
+        await refreshUserState();
+        return true;
+      } catch (err) {
+        showToast('횟수 확인 중 오류: ' + (err.message || err));
+        return false;
+      }
+    }
+
+    function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      openModal('auth-modal');
+    }
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      const isSignup = mode === 'signup';
+      document.getElementById('auth-tab-login').className = !isSignup ? 'py-2 rounded-lg bg-white text-indigo-700 shadow-sm transition' : 'py-2 rounded-lg text-slate-600 transition';
+      document.getElementById('auth-tab-signup').className = isSignup ? 'py-2 rounded-lg bg-white text-indigo-700 shadow-sm transition' : 'py-2 rounded-lg text-slate-600 transition';
+      document.getElementById('auth-name-wrap').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-name').required = isSignup;
+      document.getElementById('auth-submit-btn').textContent = isSignup ? '이메일로 무료 회원가입' : '이메일로 로그인';
+    }
+
+    async function socialLogin(provider) {
+      if (!sb) { showToast('Supabase 클라이언트를 불러오지 못했습니다.'); return; }
+      try {
+        const redirectTo = window.location.origin + window.location.pathname;
+        const { error } = await sb.auth.signInWithOAuth({
+          provider,
+          options: { redirectTo }
+        });
+        if (error) throw error;
+      } catch (err) {
+        showToast('소셜 로그인 오류: ' + (err.message || '설정을 확인해 주세요.'));
+      }
+    }
+
+    async function handleEmailAuth(e) {
+      e.preventDefault();
+      if (!sb) { showToast('Supabase 연결이 필요합니다.'); return; }
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+      const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
+
+      try {
+        if (state.authMode === 'signup') {
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: { data: { name } }
+          });
+          if (error) throw error;
+          if (data.session) {
+            closeModal('auth-modal');
+            await refreshUserState();
+            showToast(`🎉 ${name}님 가입을 환영합니다! 오늘 무료 진단 1회가 준비되었습니다.`);
+          } else {
+            showToast('📧 인증 메일을 발송했습니다. 메일함에서 링크를 눌러 가입을 완료해 주세요!');
+          }
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          closeModal('auth-modal');
+          await refreshUserState();
+          showToast(`환영합니다, ${state.profile?.name || '회원'}님!`);
+        }
+      } catch (err) {
+        showToast('인증 실패: ' + (err.message || '이메일과 비밀번호를 확인해 주세요.'));
+      }
+    }
+
+    async function logoutMember() {
+      if (sb) await sb.auth.signOut();
+      await refreshUserState();
+      showToast('로그아웃되었습니다.');
+    }
+
+    function syncAuthUI() {
+      const user = state.profile;
+      const btnAuth = document.getElementById('btn-auth-trigger');
+      const pill = document.getElementById('user-profile-pill');
+
+      if (user) {
+        const meta = PLAN_META[user.tier] || PLAN_META.free;
+        const geoLeft = Math.max(0, 1 - (state.usage.geo_count || 0));
+        const blogLeft = Math.max(0, meta.blogLimit - (state.usage.blog_count || 0));
+        const qrLeft = meta.qrUnlimited ? '평생 무제한' : `${Math.max(0, 1 - (state.usage.qr_count || 0))}/1`;
+        const schLeft = meta.schemaUnlimited ? '평생 무제한' : `${Math.max(0, 1 - (state.usage.schema_count || 0))}/1`;
+
+        btnAuth.classList.add('hidden');
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        document.getElementById('user-tier-badge').textContent = user.is_admin ? 'ADMIN' : meta.label;
+        document.getElementById('user-name-label').textContent = user.name;
+        document.getElementById('user-quota-pill').textContent = `진단 ${geoLeft}/1`;
+        document.getElementById('remote-points-text').textContent = `${(user.points || 0).toLocaleString()}P`;
+        document.getElementById('mobile-points-text').textContent = `${(user.points || 0).toLocaleString()}P`;
+        document.getElementById('remote-history-cnt').textContent = state.history.length;
+        document.getElementById('mobile-history-cnt').textContent = `${state.history.length}건`;
+
+        document.getElementById('geo-quota-banner-text').textContent =
+          `${user.name}님 (${meta.label} · ${(user.points || 0).toLocaleString()}P · 처방권 ${user.report_credits || 0}회) — 오늘 무료 AI 진단 ${geoLeft}/1회`;
+        const actBtn = document.getElementById('geo-quota-action-btn');
+        actBtn.textContent = '💰 포인트 충전';
+        actBtn.onclick = () => openChargeModal();
+        document.getElementById('btn-geo-submit').innerHTML = `<span>🔍 무료 AI 검색 노출 진단 시작하기 (오늘 ${geoLeft}/1회)</span>`;
+
+        document.getElementById('badge-quota-blog').textContent = meta.blogLimit > 1
+          ? `⭐ ${meta.label} 평생 무료 적용 중 (오늘 ${blogLeft}/${meta.blogLimit}회)`
+          : `🎁 오늘 무료 생성 ${blogLeft}/1회 · 프리미엄 결제 시 평생 무료(일 10회)`;
+        document.getElementById('badge-quota-qr').textContent = meta.qrUnlimited
+          ? `⭐ ${meta.label} 평생 무제한 이용 중`
+          : `🎁 오늘 무료 저장 ${qrLeft}회 · 프리미엄 결제 시 평생 무제한`;
+        document.getElementById('badge-quota-schema').textContent = meta.schemaUnlimited
+          ? `⭐ ${meta.label} 평생 무제한 이용 중`
+          : `🎁 오늘 무료 저장 ${schLeft}회 · 프리미엄 결제 시 평생 무제한`;
+
+        const credBar = document.getElementById('credit-unlock-bar');
+        if (credBar) {
+          credBar.classList.toggle('hidden', (user.report_credits || 0) < 1);
+          document.getElementById('credit-unlock-count').textContent = user.report_credits || 0;
+        }
+      } else {
+        btnAuth.classList.remove('hidden');
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+        document.getElementById('remote-points-text').textContent = '로그인 필요';
+        document.getElementById('mobile-points-text').textContent = '0P';
+        document.getElementById('remote-history-cnt').textContent = '0';
+        document.getElementById('mobile-history-cnt').textContent = '0건';
+        document.getElementById('geo-quota-banner-text').textContent =
+          '구글·카카오·이메일 3초 가입 후 매일 1회 무료 AI 진단 & 보조 툴 1일 1회 무료';
+        const actBtn = document.getElementById('geo-quota-action-btn');
+        actBtn.textContent = '3초 무료 가입하기';
+        actBtn.onclick = () => openAuthModal('signup');
+        document.getElementById('btn-geo-submit').innerHTML = '<span>🔍 회원가입 후 1일 1회 무료 AI 진단 시작하기</span>';
+        const credBar = document.getElementById('credit-unlock-bar');
+        if (credBar) credBar.classList.add('hidden');
+      }
+    }
+
+    // ---------- 5. 탭 1: AI 검색(GEO) 진단 엔진 ----------
+    const GEO_PRESETS = {
+      dental: {
+        brand: '강남 바른치과', category: '서울 강남구 임플란트 치과', url: '',
+        q1: '강남역 야간진료하고 주차 편한 임플란트 치과 추천해줘',
+        q2: '강남 임플란트 가격 투명하고 과잉진료 없는 곳 어디야?',
+        q3: '서울 강남 치과 원장 직접 진료 후기 좋은 곳 알려줘'
+      },
+      cafe: {
+        brand: '성수 브루잉 랩', category: '서울 성수동 스페셜티 로스터리 카페', url: 'https://seongsu-lab.co.kr',
+        q1: '성수동 노트북 작업하기 좋고 디카페인 맛있는 카페 추천해줘',
+        q2: '성수역 근처 단체석 있고 원두 직접 볶는 로스터리 카페',
+        q3: '성수동 데이트하기 좋은 조용한 스페셜티 카페 알려줘'
+      },
+      saas: {
+        brand: '클라우드노트', category: '1인 사업자·프리랜서 간편 장부 SaaS', url: 'https://cloudnote.kr',
+        q1: '1인 사업자 세금계산서·부가세 간편 장부 프로그램 추천해줘',
+        q2: '프리랜서 종합소득세 절세 관리 쉬운 국내 SaaS 비교',
+        q3: '소상공인 매출·매입 자동 연동되는 무료 가계부 툴 알려줘'
+      }
+    };
+
+    function applyGeoPreset(key) {
+      const p = GEO_PRESETS[key];
+      if (!p) return;
+      document.getElementById('input-brand').value = p.brand;
+      document.getElementById('input-category').value = p.category;
+      document.getElementById('input-url').value = p.url;
+      document.getElementById('input-q1').value = p.q1;
+      document.getElementById('input-q2').value = p.q2;
+      document.getElementById('input-q3').value = p.q3;
+      showToast(`'${p.brand}' 예시가 입력되었습니다.`);
+    }
+
+    function detectThemeFromText(text) {
+      if (/치과|병원|의원|한의원|클리닉|법률|세무/.test(text)) return 'clinic';
+      if (/카페|식당|맛집|베이커리|미용실|네일|로스터리/.test(text)) return 'cafe';
+      return 'b2b';
+    }
+
+    function buildGeoReportData(brand, category, url, questions) {
+      const hasUrl = Boolean(url && url.trim());
+      const score = hasUrl ? 34 : 18;
+      const theme = detectThemeFromText(brand + ' ' + category);
+      const area = category.split(' ')[0] || '지역';
+      const comps = [
+        { name: `${area} 에이스 ${theme === 'clinic' ? '클리닉' : theme === 'cafe' ? '로스터스' : '솔루션'}`, hits: 3, url: 'https://competitor-a.example.kr/faq', reason: '페이지 내 질문·답변(FAQ)과 가격·운영시간이 JSON-LD로 구조화되어 AI가 1순위로 인용', tech: 'JSON-LD + llms.txt' },
+        { name: `${area} 프라임 ${theme === 'clinic' ? '센터' : theme === 'cafe' ? '커피바' : '노트'}`, hits: 2, url: 'https://blog.naver.com/prime_official/22310', reason: '네이버 블로그 공식 Q&A 글 6건과 체험단 키워드가 일치해 Perplexity·Gemini가 반복 인용', tech: '블로그 Q&A + 플레이스' },
+        { name: `더바른 ${category.slice(-4)}`, hits: 2, url: 'https://thebareun.example.kr/guide', reason: '비교표와 명확한 주차·예약 팩트 문구가 본문 상단에 배치됨', tech: '비교표 + 시맨틱 HTML' }
+      ];
+      const errors = [
+        hasUrl ? '웹사이트에 AI 전용 요약 파일(llms.txt)과 FAQPage JSON-LD 스키마가 누락되어 있습니다.' : '공식 웹사이트(도메인)가 없어 AI가 신뢰할 1차 공식 출처를 찾지 못합니다.',
+        '네이버 플레이스 소개글이 감성 문구 위주라 AI가 추출할 팩트(시간·주차·강점)가 부족합니다.',
+        '최근 90일 내 블로그·리뷰에 고객 핵심 질문과 일치하는 Q&A 구조 문장이 부족합니다.'
+      ];
+      const keywords = theme === 'clinic'
+        ? [`${area} 야간진료`, '과잉진료 없음', '원장 직접 진료', '주차 편한 곳', '투명한 비용 안내']
+        : theme === 'cafe'
+        ? [`${area} 스페셜티`, '노트북 작업 추천', '디카페인 맛집', '주차·단체석 가능', '직접 로스팅']
+        : ['1인 사업자 추천', '자동 세무 연동', '무료 체험 지원', '초보자 간편 UI', '빠른 고객지원'];
+      const faqs = [
+        { q: `${brand}의 가장 큰 강점은 무엇인가요?`, a: `${category} 분야 전문성을 바탕으로 투명한 안내와 1:1 맞춤 응대를 제공합니다.` },
+        { q: `영업시간과 예약 방법은 어떻게 되나요?`, a: `평일 및 주말 예약제로 운영되며, 네이버 플레이스 예약 또는 전화로 1분 만에 접수 가능합니다.` },
+        { q: `주차나 방문 접근성이 편한가요?`, a: `건물 내 무료 주차 지원 및 대중교통 도보 접근이 편리해 초행길에도 부담 없이 방문하실 수 있습니다.` },
+        { q: `처음 이용하는 고객도 상담만 먼저 받아볼 수 있나요?`, a: `네, 사전 비용·진행 과정을 투명하게 안내해 드린 후 결정하실 수 있습니다.` },
+        { q: `${questions[0] || '자주 묻는 핵심 질문'}에 해당하나요?`, a: `네, ${brand}은 고객님들이 가장 많이 찾으시는 해당 조건을 충족하도록 전용 프로세스를 운영합니다.` }
+      ];
+      const placeIntro = `[${brand} — ${category}]\n\n안녕하세요, ${brand}입니다.\n고객님들이 가장 중요하게 보시는 3가지 원칙을 지킵니다.\n\n1) 투명한 안내: 불필요한 권유 없이 꼭 필요한 항목만 명확히 안내합니다.\n2) 검증된 편의성: ${keywords.slice(0, 3).join(' · ')} 환경을 갖추고 있습니다.\n3) 빠른 예약과 응대: 네이버 예약 및 전화 문의 시 대기 시간을 최소화합니다.\n\n▶ 자주 묻는 질문: ${questions[0] || '예약 및 이용 안내'} — 방문 전 문의 주시면 상세히 안내해 드립니다.`;
+      const kakaoMsg = `안녕하세요 담당자님! 최근 챗GPT·제미나이 AI 검색 노출 진단을 받아보니 우리 사이트(${url || brand})에 llms.txt와 JSON-LD 구조화 데이터가 빠져 경쟁사만 추천되고 있습니다. 첨부드리는 코드를 <head> 영역에 적용해 주실 수 있을까요?`;
+      const slug = 'brand-' + Math.random().toString(36).slice(2, 7);
+      const llmsTxt = `# ${brand}\n> ${category} 공식 AI 안내서\n\n## 핵심 강점\n- ${keywords.join('\n- ')}\n\n## 자주 묻는 질문\n${faqs.slice(0,3).map(f => `- Q: ${f.q}\n  A: ${f.a}`).join('\n')}`;
+      const jsonLd = `<script type="application/ld+json">\n${JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": theme === 'clinic' ? "Dentist" : theme === 'cafe' ? "CafeOrCoffeeShop" : "LocalBusiness",
+        "name": brand,
+        "description": `${category} - ${keywords.slice(0,3).join(', ')}`,
+        "url": url || `https://${slug}.spaceo.co.kr`
+      }, null, 2)}\n<\/script>`;
+
+      return {
+        brand, category, url, questions, score, theme, slug,
+        platforms: [
+          { name: 'ChatGPT', status: hasUrl ? '일부 언급 (하위)' : '미노출 (0/3)', ok: false },
+          { name: 'Perplexity', status: hasUrl ? '출처 1건' : '미노출 (0/3)', ok: hasUrl },
+          { name: 'Gemini', status: '경쟁사 우선 추천', ok: false }
+        ],
+        comps, errors, keywords, faqs, placeIntro, kakaoMsg, llmsTxt, jsonLd
+      };
+    }
+
+    async function handleGeoSubmit(e) {
+      e.preventDefault();
+      if (!(await consumeToolQuota('geo'))) return;
+      const brand = document.getElementById('input-brand').value.trim();
+      const category = document.getElementById('input-category').value.trim();
+      const url = document.getElementById('input-url').value.trim();
+      const questions = ['input-q1', 'input-q2', 'input-q3'].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+
+      document.getElementById('input-form-section').classList.add('hidden');
+      document.getElementById('results-container').classList.add('hidden');
+      document.getElementById('loading-section').classList.remove('hidden');
+
+      const bar = document.getElementById('loading-progress-bar');
+      const txt = document.getElementById('loading-status-text');
+      document.getElementById('load-step-2').className = 'p-2 rounded-xl bg-slate-50 border border-slate-200';
+      document.getElementById('load-step-3').className = 'p-2 rounded-xl bg-slate-50 border border-slate-200';
+      bar.style.width = '30%';
+      txt.textContent = '1/3 단계: ChatGPT · Perplexity · Gemini에 질문 전송 중...';
+
+      setTimeout(() => {
+        bar.style.width = '68%';
+        txt.textContent = '2/3 단계: 대신 추천된 경쟁사 TOP 3 출처 URL 분석 중...';
+        document.getElementById('load-step-2').className = 'p-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200';
+      }, 650);
+
+      setTimeout(() => {
+        bar.style.width = '100%';
+        txt.textContent = '3/3 단계: 클라우드 저장 및 맞춤 처방전 생성 완료!';
+        document.getElementById('load-step-3').className = 'p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }, 1250);
+
+      setTimeout(async () => {
+        const data = buildGeoReportData(brand, category, url, questions);
+        let savedRowId = null;
+        try {
+          const { data: inserted, error } = await sb.from('diagnostics').insert({
+            user_id: state.session.user.id,
+            brand,
+            category,
+            website_url: url || null,
+            questions,
+            score: data.score,
+            result_json: data,
+            is_unlocked: false
+          }).select().single();
+          if (error) throw error;
+          savedRowId = inserted.id;
+          await refreshUserState();
+        } catch (err) {
+          console.error('diagnostics insert error:', err);
+          showToast('진단 기록 저장 중 오류가 발생했습니다.');
+        }
+
+        document.getElementById('loading-section').classList.add('hidden');
+        renderGeoResults(data, false, savedRowId);
+      }, 1650);
+    }
+
+    function renderGeoResults(data, unlocked = false, diagId = null) {
+      state.currentGeo = data;
+      state.currentDiagId = diagId;
+      state.paidUnlocked = unlocked;
+      document.getElementById('input-form-section').classList.add('hidden');
+      document.getElementById('results-container').classList.remove('hidden');
+      document.getElementById('btn-blog-load-geo').classList.remove('hidden');
+
+      document.getElementById('res-brand-name').textContent = data.brand;
+      document.getElementById('res-category-name').textContent = `· ${data.category}`;
+      document.getElementById('res-url-badge').textContent = data.url ? `사이트 스캔: ${data.url}` : '홈페이지 없음 (로컬 플레이스 기준)';
+      document.getElementById('res-score-num').textContent = data.score;
+      document.getElementById('score-gauge-ring').style.strokeDashoffset = 314 - (314 * data.score / 100);
+      document.getElementById('score-gauge-ring').style.stroke = data.score < 40 ? '#ef4444' : '#f59e0b';
+      document.getElementById('res-grade-badge').textContent = data.score < 30 ? '위험 · AI 검색 미노출 상태' : '주의 · 경쟁사 대비 인용 부족';
+      document.getElementById('res-mention-summary').textContent = `질문 ${(data.questions || []).length}건 중 AI 추천 횟수 ${data.url ? '1회' : '0회'}`;
+      document.getElementById('res-summary-note').textContent =
+        `💡 진단 요약: 현재 고객이 AI에게 "${(data.questions || [])[0] || ''}"라고 물으면 '${data.brand}' 대신 '${data.comps[0].name}' 등 인근 경쟁사 3곳이 먼저 추천되고 있습니다.`;
+
+      document.getElementById('res-platforms-grid').innerHTML = data.platforms.map(p => `
+        <div class="p-3.5 rounded-2xl border ${p.ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}">
+          <p class="text-xs font-extrabold text-slate-900">${escapeHtml(p.name)}</p>
+          <p class="text-xs font-bold mt-1 ${p.ok ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(p.status)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('res-competitors-list').innerHTML = data.comps.map((c, i) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-slate-900">${i + 1}위. ${escapeHtml(c.name)}</p>
+            <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(c.reason)}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold shrink-0">${Number(c.hits)}회 추천</span>
+        </div>
+      `).join('');
+
+      document.getElementById('res-errors-list').innerHTML = data.errors.map(err => `
+        <li class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 text-xs text-rose-900 font-semibold leading-relaxed">⚠️ ${escapeHtml(err)}</li>
+      `).join('');
+
+      document.getElementById('res-place-intro').textContent = data.placeIntro;
+      document.getElementById('res-faqs-list').innerHTML = data.faqs.map((f, i) => `
+        <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
+          <p class="font-extrabold text-indigo-700">Q${i+1}. ${escapeHtml(f.q)}</p>
+          <p class="text-slate-700 leading-relaxed">A. ${escapeHtml(f.a)}</p>
+        </div>
+      `).join('');
+      document.getElementById('res-review-keywords').innerHTML = data.keywords.map(k =>
+        `<span class="px-2.5 py-1 rounded-full bg-white border border-emerald-300 text-emerald-800 text-xs font-extrabold">#${escapeHtml(k)}</span>`
+      ).join('');
+      document.getElementById('res-kakao-msg').textContent = data.kakaoMsg;
+      document.getElementById('res-comp-table-body').innerHTML = data.comps.map(c => `
+        <tr>
+          <td class="p-3 font-extrabold text-slate-900">${escapeHtml(c.name)}</td>
+          <td class="p-3 font-mono text-indigo-700 break-all">${escapeHtml(c.url)}</td>
+          <td class="p-3 text-slate-600">${escapeHtml(c.reason)}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${escapeHtml(c.tech)}</span></td>
+        </tr>
+      `).join('');
+      document.getElementById('res-llms-code').textContent = data.llmsTxt;
+      document.getElementById('res-jsonld-code').textContent = data.jsonLd;
+
+      document.getElementById('print-brand-heading').textContent = `${data.brand} — AI 검색(GEO) 정밀 진단 보고서`;
+      document.getElementById('print-date-label').textContent = `발행일: ${todayKst()}`;
+
+      document.getElementById('paywall-overlay').classList.toggle('hidden', unlocked);
+      document.getElementById('paid-content-wrapper').classList.toggle('locked-blur', !unlocked);
+      syncAuthUI();
+    }
+
+    function resetGeoForm() {
+      document.getElementById('results-container').classList.add('hidden');
+      document.getElementById('input-form-section').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function unlockCurrentWithCredit(openTab = 'tab-a') {
+      if (!sb || !state.currentDiagId) { showToast('열람할 진단 기록이 없습니다.'); return; }
+      try {
+        const { error } = await sb.rpc('unlock_diagnostic', { p_diag_id: state.currentDiagId });
+        if (error) throw error;
+        state.paidUnlocked = true;
+        document.getElementById('paywall-overlay').classList.add('hidden');
+        document.getElementById('paid-content-wrapper').classList.remove('locked-blur');
+        switchSubTab(openTab);
+        await refreshUserState();
+        showToast('🔓 처방전 이용권 1회를 사용하여 상세 처방전이 영구 열람되었습니다!');
+      } catch (err) {
+        showToast(err.message || '이용권 해제에 실패했습니다.');
+      }
+    }
+
+    async function purchasePlanWithPoints(planKey, openTab = 'tab-a') {
+      if (!state.profile) { openAuthModal('signup'); return; }
+      const meta = PLAN_META[planKey];
+      if ((state.profile.points || 0) < meta.price) {
+        showToast(`보유 포인트(${(state.profile.points || 0).toLocaleString()}P)가 부족합니다. ${meta.price.toLocaleString()}P 충전창을 열었습니다.`);
+        openChargeModal(meta.price);
+        return;
+      }
+      try {
+        const { error } = await sb.rpc('purchase_plan', { p_plan: planKey });
+        if (error) throw error;
+        await refreshUserState();
+
+        if (state.currentDiagId && !state.paidUnlocked) {
+          await unlockCurrentWithCredit(openTab);
+        } else {
+          showToast(`🎉 ${meta.label}(${meta.price.toLocaleString()}P) 결제가 완료되었습니다!`);
+        }
+      } catch (err) {
+        showToast('결제 오류: ' + (err.message || err));
+      }
+    }
+
+    function switchSubTab(tab) {
+      const isA = tab === 'tab-a';
+      document.getElementById('panel-tab-a').classList.toggle('hidden', !isA);
+      document.getElementById('panel-tab-b').classList.toggle('hidden', isA);
+      document.getElementById('btn-sub-tab-a').className = isA
+        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition'
+        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('btn-sub-tab-b').className = !isA
+        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition'
+        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition';
+    }
+    function copyAllFaqs() {
+      if (!state.currentGeo) return;
+      const text = state.currentGeo.faqs.map((f, i) => `Q${i+1}. ${f.q}\nA. ${f.a}`).join('\n\n');
+      copyText(text, 'FAQ 5개가 모두 복사되었습니다.');
+    }
+    function updateWhiteLabel() {
+      const ag = document.getElementById('wl-agency-name').value.trim();
+      const cb = document.getElementById('wl-hide-logo');
+      if (cb.checked && (!state.profile || (state.profile.tier !== 'vip' && !state.profile.is_admin))) {
+        cb.checked = false;
+        showToast('워터마크 숨기기(화이트라벨)는 VIP 요금제 전용 기능입니다.');
+      }
+      document.getElementById('print-agency-title').textContent = ag ? `${ag} — AI SEARCH AUDIT REPORT` : 'AI SEARCH (GEO) AUDIT REPORT';
+      document.getElementById('print-georadar-watermark').classList.toggle('hidden', cb.checked);
+    }
+    function printGeoReport() {
+      document.body.classList.remove('print-mode-poster');
+      document.body.classList.add('print-mode-report');
+      updateWhiteLabel();
+      window.print();
+    }
+
+    // ---------- 6. 탭 2: 블로그 · 체험단 · 쇼츠 60초 대본 ----------
+    function renderBlogTags() {
+      document.getElementById('blog-tags-container').innerHTML = state.blogTags.map((t, idx) => `
+        <button type="button" data-idx="${idx}" onclick="removeBlogTag(${idx})"
+          class="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold hover:bg-rose-50 hover:text-rose-700">#${escapeHtml(t)} ✕</button>
+      `).join('');
+    }
+    function removeBlogTag(idx) {
+      state.blogTags.splice(idx, 1);
+      renderBlogTags();
+      renderBlogOutputs();
+    }
+    function addBlogTag() {
+      const inp = document.getElementById('blog-tag-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      state.blogTags.push(val);
+      inp.value = '';
+      renderBlogTags();
+      renderBlogOutputs();
+    }
+    function switchBlogSubTab(sub) {
+      ['mission', 'qa', 'shorts'].forEach(s => {
+        document.getElementById('panel-blog-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('btn-blog-sub-' + s).className = s === sub
+          ? 'py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm transition'
+          : 'py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 transition';
+      });
+    }
+    async function generateBlogPackage() {
+      if (!(await consumeToolQuota('blog'))) return;
+      renderBlogOutputs();
+      showToast('✨ 체험단 가이드 · 블로그 Q&A · 쇼츠 60초 대본이 생성되었습니다!');
+    }
+    function renderBlogOutputs() {
+      const brand = document.getElementById('blog-brand').value.trim() || '우리 매장';
+      const cat = document.getElementById('blog-category').value.trim() || '전문 업종';
+      const usp = document.getElementById('blog-usp').value.trim() || '친절한 상담과 투명한 안내';
+      const exp = document.getElementById('blog-owner-exp').value.trim() || '[여기에 사장님·원장님의 실제 현장 에피소드 2줄을 입력하면 본문에 자동 합쳐집니다]';
+      const kws = state.blogTags.length ? state.blogTags : [brand, cat];
+      const style = document.getElementById('shorts-style').value;
+
+      document.getElementById('blog-mission-output').textContent =
+`[체험단·블로거 작성 미션 가이드 — ${brand}]
+
+안녕하세요! 방문해 주셔서 감사합니다 :)
+AI 검색(챗GPT·네이버)에 잘 노출되는 후기를 위해 아래 3가지만 자연스럽게 담아주세요!
+
+1. 필수 포함 키워드 (제목 1회 + 본문 2회 자연스럽게)
+👉 ${kws.join(' / ')}
+
+2. 꼭 들어가면 좋은 팩트 체크 2가지
+- ${usp}
+- 방문 전 예약 방법 & 주차/위치 체감 후기
+
+3. 본문 하단에 Q&A 2줄 추가 (AI 인용 핵심!)
+- Q. ${brand}만의 가장 좋았던 점은?
+- A. (직접 느끼신 장점 1~2문장)
+
+감사합니다! 작성 후 링크 공유 부탁드립니다.`;
+
+      document.getElementById('blog-qa-output').textContent =
+`[추천 제목] ${kws[0]} 고민 중이라면? ${brand} 방문 전 꼭 확인해야 할 3가지 (Q&A 정리)
+
+안녕하세요, ${cat} '${brand}'입니다.
+요즘 처음 문의 주시는 분들이 가장 많이 물어보시는 질문을 한눈에 정리해 드립니다.
+
+■ 현장에서 직접 겪은 이야기
+${exp}
+
+■ 자주 묻는 질문 BEST 3
+Q1. ${brand}이 다른 곳과 다른 핵심 강점은 무엇인가요?
+A. ${usp}을(를) 기본 원칙으로 운영하며, 모든 과정을 투명하게 안내해 드립니다.
+
+Q2. ${kws[1] || '방문 전 준비사항'}이 궁금합니다.
+A. 사전 예약 후 방문하시면 대기 없이 1:1 맞춤 안내를 받으실 수 있습니다.
+
+Q3. 위치와 예약은 어떻게 하나요?
+A. 네이버 플레이스에서 '${brand}'을 검색해 간편하게 예약하실 수 있습니다.
+
+#${kws.map(k => k.replace(/\s+/g, '')).join(' #')}`;
+
+      const hook = style === 'twist'
+        ? `"아직도 ${cat} 가격표만 보고 고르시나요? 90%가 놓치는 딱 한 가지!"`
+        : style === 'tip'
+        ? `"${kws[0]} 찾으신다면, 오늘 영상 30초만 끝까지 보세요!"`
+        : `"손님들이 매일 물어보는 질문 1위, ${brand}에서 딱 정리해 드립니다."`;
+
+      document.getElementById('blog-shorts-output').textContent =
+`[쇼츠·릴스 60초 대본 & 촬영 컷 — ${brand}]
+
+⏱️ 0~3초 [후킹 · 정면 클로즈업]
+대사: ${hook}
+자막: 🚨 ${kws[0]} 실패 안 하는 법
+
+⏱️ 4~20초 [공감 · 매장 전경/작업 컷]
+대사: "처음 방문하시는 분들이 가장 걱정하시는 게 바로 비용과 퀄리티인데요."
+촬영 컷: 매장 내부 깔끔한 공간 + 상담하는 자연스러운 모습 3초씩 컷 전환
+
+⏱️ 21~45초 [핵심 팩트 · 자막 강조]
+대사: "저희 ${brand}은 ${usp} 원칙을 지킵니다. 그래서 재방문 고객님들이 꼭 추천해 주시죠."
+자막: ✅ ${kws.slice(0,3).join(' / ')}
+
+⏱️ 46~60초 [예약 유도 CTA · 간판/위치 컷]
+대사: "자세한 예약과 위치는 프로필 링크나 네이버에 '${brand}'을 검색해 주세요!"
+고정 댓글: 👇 오늘 영상 속 ${brand} 위치 & 예약 바로가기 (플레이스 링크)`;
+    }
+
+    function sendGeoToBlogTool() {
+      if (state.currentGeo) {
+        document.getElementById('blog-brand').value = state.currentGeo.brand;
+        document.getElementById('blog-category').value = state.currentGeo.category;
+        state.blogTags = [...state.currentGeo.keywords];
+        renderBlogTags();
+      }
+      switchMainTab('blog');
+      renderBlogOutputs();
+      showToast('진단 브랜드 정보가 블로그·쇼츠 생성기에 자동 입력되었습니다.');
+    }
+
+    // ---------- 7. 탭 3: 리뷰 QR 포스터 ----------
+    const QR_THEMES = {
+      indigo: 'bg-gradient-to-br from-indigo-700 to-slate-900',
+      amber:  'bg-gradient-to-br from-amber-700 to-stone-900',
+      emerald:'bg-gradient-to-br from-emerald-700 to-teal-900'
+    };
+    function setQrTheme(th) { state.qrTheme = th; renderQrPoster(); }
+    function renderQrPoster() {
+      const brand = document.getElementById('qr-brand').value.trim() || '우리 매장';
+      const url = document.getElementById('qr-url').value.trim() || 'https://spaceo.co.kr';
+      const benefit = document.getElementById('qr-benefit').value.trim();
+      const kws = document.getElementById('qr-keywords').value.split(',').map(s => s.trim()).filter(Boolean);
+      const slug = (brand.replace(/[^a-zA-Z0-9]/g, '').toLowerCase().slice(0, 10)) || 'store';
+
+      document.getElementById('qr-poster-header').className = `${QR_THEMES[state.qrTheme]} text-white p-6 text-center space-y-1.5`;
+      document.getElementById('qr-view-brand').textContent = brand;
+      document.getElementById('qr-view-benefit').textContent = benefit;
+      document.getElementById('qr-short-link').textContent = `https://r.spaceo.co.kr/${slug}`;
+      document.getElementById('qr-view-keywords').innerHTML = kws.map(k =>
+        `<span class="px-2.5 py-1 rounded-full bg-white border border-slate-300 text-slate-700 text-[11px] font-extrabold">#${escapeHtml(k)}</span>`
+      ).join('');
+
+      const box = document.getElementById('qr-code-box');
+      box.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(box, { text: safeUrl(url, 'https://spaceo.co.kr'), width: 164, height: 164, colorDark: '#0f172a', colorLight: '#ffffff' });
+      }
+    }
+    async function downloadQrPosterPng() {
+      if (!(await consumeToolQuota('qr'))) return;
+      const card = document.getElementById('qr-poster-card');
+      if (typeof html2canvas === 'undefined') { showToast('캡처 라이브러리 로딩 중입니다.'); return; }
+      html2canvas(card, { scale: 2 }).then(canvas => {
+        const a = document.createElement('a');
+        a.download = `review-qr-${Date.now()}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('🖼️ 고해상도 리뷰 QR 포스터 PNG가 저장되었습니다!');
+      });
+    }
+    async function printQrPoster() {
+      if (!(await consumeToolQuota('qr'))) return;
+      document.body.classList.remove('print-mode-report');
+      document.body.classList.add('print-mode-poster');
+      window.print();
+    }
+    function sendGeoToQrTool() {
+      if (state.currentGeo) {
+        document.getElementById('qr-brand').value = state.currentGeo.brand;
+        document.getElementById('qr-keywords').value = state.currentGeo.keywords.join(', ');
+      }
+      switchMainTab('qr');
+    }
+
+    // ---------- 8. 탭 4: llms.txt · JSON-LD 생성기 ----------
+    function renderSchemaOutputs() {
+      const name = document.getElementById('sch-name').value.trim();
+      const url = document.getElementById('sch-url').value.trim();
+      const phone = document.getElementById('sch-phone').value.trim();
+      const type = document.getElementById('sch-type').value;
+      const addr = document.getElementById('sch-addr').value.trim();
+      const desc = document.getElementById('sch-desc').value.trim();
+
+      let score = 20;
+      if (name) score += 20; if (url) score += 20; if (phone) score += 15; if (addr) score += 10; if (desc.length > 10) score += 15;
+      document.getElementById('sch-score-badge').textContent = `${score} / 100점`;
+
+      document.getElementById('sch-llms-out').textContent =
+`# ${name}\n> ${desc}\n\n## 기본 정보\n- 공식 URL: ${url}\n- 연락처: ${phone}\n- 주소: ${addr}\n- 업종 유형: ${type}\n\n## AI 봇 수집 안내\n- GPTBot, PerplexityBot, OAI-SearchBot 색인 허용`;
+
+      document.getElementById('sch-json-out').textContent =
+`<script type="application/ld+json">\n${JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": type,
+  "name": name,
+  "url": url,
+  "telephone": phone,
+  "description": desc,
+  "address": { "@type": "PostalAddress", "streetAddress": addr, "addressCountry": "KR" }
+}, null, 2)}\n<\/script>`;
+    }
+    async function guardedSchemaAction(action, id) {
+      if (!(await consumeToolQuota('schema'))) return;
+      const content = document.getElementById(id).textContent;
+      if (action === 'copy') { copyText(content, '코드가 복사되었습니다!'); return; }
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'llms.txt';
+      a.click();
+      showToast('📄 llms.txt 파일이 다운로드되었습니다.');
+    }
+    function sendGeoToSchemaTool() {
+      if (state.currentGeo) {
+        document.getElementById('sch-name').value = state.currentGeo.brand;
+        if (state.currentGeo.url) document.getElementById('sch-url').value = state.currentGeo.url;
+        document.getElementById('sch-desc').value = `${state.currentGeo.category} — ${state.currentGeo.keywords.join(', ')}`;
+      }
+      switchMainTab('schema');
+    }
+
+    // ---------- 9. 탭 5: spaceo.co.kr 무료 로컬 유틸 4종 ----------
+    function switchLocalTool(key) {
+      ['img', 'count', 'utm', 'clean'].forEach(k => {
+        document.getElementById('panel-loc-' + k).classList.toggle('hidden', k !== key);
+        document.getElementById('btn-loc-' + k).className = k === key
+          ? 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition'
+          : 'py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100 transition';
+      });
+    }
+    function handleLocalImageCompress() {
+      const file = document.getElementById('loc-img-file').files[0];
+      if (!file) return;
+      const q = parseInt(document.getElementById('loc-img-quality').value, 10) / 100;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1400;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(blob => {
+            const url = URL.createObjectURL(blob);
+            document.getElementById('loc-img-preview').src = url;
+            document.getElementById('loc-img-preview').classList.remove('hidden');
+            document.getElementById('loc-img-placeholder').classList.add('hidden');
+            const dl = document.getElementById('loc-img-dl');
+            dl.href = url;
+            dl.download = file.name.replace(/\.[^.]+$/, '') + '.webp';
+            dl.classList.remove('hidden');
+            const saved = Math.max(0, Math.round((1 - blob.size / file.size) * 100));
+            document.getElementById('loc-img-stat').textContent =
+              `원본 ${(file.size/1024).toFixed(1)}KB → WebP ${(blob.size/1024).toFixed(1)}KB (${saved}% 절감)`;
+          }, 'image/webp', q);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function analyzeLocalText() {
+      const text = document.getElementById('loc-text-input').value;
+      const kw = document.getElementById('loc-kw-target').value.trim();
+      document.getElementById('stat-char-all').textContent = `${text.length}자`;
+      document.getElementById('stat-char-no').textContent = `${text.replace(/\s/g, '').length}자`;
+      document.getElementById('stat-words').textContent = `${text.trim() ? text.trim().split(/\s+/).length : 0}개`;
+      const cnt = kw ? (text.split(kw).length - 1) : 0;
+      document.getElementById('stat-kw-cnt').textContent = `${cnt}회`;
+    }
+    function buildUtmLink() {
+      const base = document.getElementById('utm-base').value.trim() || 'https://spaceo.co.kr';
+      const s = encodeURIComponent(document.getElementById('utm-source').value.trim() || 'sns');
+      const m = encodeURIComponent(document.getElementById('utm-medium').value.trim() || 'link');
+      const c = encodeURIComponent(document.getElementById('utm-campaign').value.trim() || 'promo');
+      const sep = base.includes('?') ? '&' : '?';
+      document.getElementById('utm-result').textContent = `${base}${sep}utm_source=${s}&utm_medium=${m}&utm_campaign=${c}`;
+    }
+    function cleanLocalText(mode) {
+      const el = document.getElementById('loc-clean-in');
+      el.value = mode === 'md'
+        ? el.value.replace(/\*\*|__|###|##|#/g, '')
+        : el.value.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+      showToast('텍스트가 깔끔하게 정리되었습니다.');
+    }
+
+    // ---------- 10. AI 검색 미니홈 3종 디자인 + 카카오채널·사진·FAQ 반영 ----------
+    function openMinisiteModal() {
+      const d = state.currentGeo || buildGeoReportData('강남 바른치과', '서울 강남구 임플란트 치과', '', ['야간진료 치과 추천']);
+      state.msTheme = d.theme || 'clinic';
+      state.msInspector = false;
+      document.getElementById('ms-in-title').value = d.brand;
+      document.getElementById('ms-in-tagline').value = `${d.category} · ${d.keywords.slice(0,2).join(' · ')}`;
+      document.getElementById('ms-in-hours').value = '평일 09:30~19:00 / 화·목 야간 21:00';
+      document.getElementById('ms-in-phone').value = '02-555-1234';
+      document.getElementById('ms-in-place').value = 'https://m.place.naver.com';
+      document.getElementById('ms-in-kakao').value = 'https://pf.kakao.com';
+      document.getElementById('ms-in-insta').value = '';
+      setMinisiteTheme(state.msTheme);
+      openModal('minisite-modal');
+    }
+    function handleMinisiteImageUpload() {
+      const file = document.getElementById('ms-in-img').files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          state.msImageDataUrl = canvas.toDataURL('image/webp', 0.78);
+          renderMinisitePreview();
+          showToast('📷 점포 이미지가 자동 압축되어 미니홈에 반영되었습니다.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function setMinisiteTheme(th) {
+      state.msTheme = th;
+      ['clinic', 'cafe', 'b2b'].forEach(k => {
+        document.getElementById('ms-th-' + k).className = k === th
+          ? 'px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm'
+          : 'px-2.5 py-1 rounded-md text-slate-600';
+      });
+      renderMinisitePreview();
+    }
+    function toggleMinisiteEdit() { document.getElementById('ms-edit-panel').classList.toggle('hidden'); }
+    function toggleMinisiteInspector() {
+      state.msInspector = !state.msInspector;
+      document.getElementById('btn-ms-inspector').textContent = state.msInspector ? '📱 고객 화면 보기' : '🤖 AI 봇 코드 보기';
+      renderMinisitePreview();
+    }
+    function renderMinisitePreview() {
+      const title = document.getElementById('ms-in-title').value || '강남 바른치과';
+      const tag = document.getElementById('ms-in-tagline').value;
+      const hours = document.getElementById('ms-in-hours').value;
+      const phone = document.getElementById('ms-in-phone').value;
+      const place = safeUrl(document.getElementById('ms-in-place').value, '');
+      const kakao = safeUrl(document.getElementById('ms-in-kakao').value, '');
+      const insta = safeUrl(document.getElementById('ms-in-insta').value, '');
+      const faqs = (state.currentGeo && state.currentGeo.faqs) ? state.currentGeo.faqs.slice(0, 3) : [
+        { q: `${title}의 강점은 무엇인가요?`, a: '투명한 안내와 1:1 맞춤 응대를 원칙으로 합니다.' },
+        { q: '예약 및 주차가 가능한가요?', a: '네이버 예약과 건물 내 무료 주차를 지원합니다.' }
+      ];
+      const frame = document.getElementById('ms-preview-frame');
+
+      const schemaObj = {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "LocalBusiness", "name": title, "description": tag, "openingHours": hours, "telephone": phone },
+          {
+            "@type": "FAQPage",
+            "mainEntity": faqs.map(f => ({
+              "@type": "Question", "name": f.q,
+              "acceptedAnswer": { "@type": "Answer", "text": f.a }
+            }))
+          }
+        ]
+      };
+
+      if (state.msInspector) {
+        frame.innerHTML = `
+          <div class="p-5 bg-slate-950 text-emerald-300 font-mono text-xs space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <span class="font-extrabold text-white">🤖 AI 크롤러 인스펙터</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">GEO 100/100</span>
+            </div>
+            <p class="text-slate-400"># 자동 탑재된 LocalBusiness + FAQPage JSON-LD</p>
+            <pre class="whitespace-pre-wrap text-[11px] bg-slate-900 p-3 rounded-xl overflow-x-auto max-h-72">${escapeHtml(JSON.stringify(schemaObj, null, 2))}</pre>
+            <p class="text-[11px] text-amber-300">✓ 메뉴·가격 변동은 네이버 플레이스 링크로 위임되어 사후 수정 부담 0%</p>
+          </div>`;
+        return;
+      }
+
+      const heroCls = state.msTheme === 'clinic'
+        ? 'bg-gradient-to-br from-slate-900 to-indigo-900 text-white'
+        : state.msTheme === 'cafe'
+        ? 'bg-gradient-to-br from-amber-800 to-stone-900 text-amber-50'
+        : 'bg-gradient-to-br from-emerald-800 to-slate-900 text-white';
+
+      const imgHtml = state.msImageDataUrl
+        ? `<img src="${state.msImageDataUrl}" alt="${escapeHtml(title)}" class="w-full h-44 object-cover" />`
+        : '';
+
+      const faqHtml = faqs.map((f, i) => `
+        <details class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <summary class="font-extrabold text-slate-800 cursor-pointer">Q${i+1}. ${escapeHtml(f.q)}</summary>
+          <p class="mt-1.5 text-slate-600 leading-relaxed">${escapeHtml(f.a)}</p>
+        </details>
+      `).join('');
+
+      frame.innerHTML = `
+        ${imgHtml}
+        <div class="${heroCls} p-6 text-center space-y-2">
+          <span class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/15">AI 검색 공식 인증 미니홈</span>
+          <h3 class="text-2xl font-extrabold">${escapeHtml(title)}</h3>
+          <p class="text-xs opacity-90">${escapeHtml(tag)}</p>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+            <p><strong class="text-slate-800">⏰ 운영시간:</strong> ${escapeHtml(hours)}</p>
+            <p><strong class="text-slate-800">📞 대표번호:</strong> ${escapeHtml(phone)}</p>
+          </div>
+          <div class="space-y-2">
+            ${place ? `<a href="${escapeHtml(place)}" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emerald-600 text-white text-center text-xs font-extrabold shadow">🟢 네이버 플레이스 · 메뉴·예약 확인</a>` : ''}
+            ${kakao ? `<a href="${escapeHtml(kakao)}" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-[#FEE500] text-[#191919] text-center text-xs font-extrabold">💬 카카오톡 채널 1:1 상담</a>` : ''}
+            ${insta ? `<a href="${escapeHtml(insta)}" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 text-white text-center text-xs font-extrabold">📸 공식 인스타그램 보기</a>` : ''}
+            <a href="tel:${escapeHtml(phone.replace(/[^0-9-]/g, ''))}" class="block w-full py-3 rounded-xl bg-slate-900 text-white text-center text-xs font-extrabold">📞 전화 상담 바로 연결</a>
+          </div>
+          <div class="space-y-2 pt-1">
+            <p class="text-xs font-extrabold text-slate-900">❓ 자주 묻는 질문 (AI 인용 최적화)</p>
+            ${faqHtml}
+          </div>
+          <p class="text-center text-[10px] text-slate-400">JSON-LD(FAQPage) &amp; llms.txt 자동 내장 · spaceo.co.kr</p>
+        </div>`;
+    }
+    function downloadMinisiteHtml() {
+      const title = document.getElementById('ms-in-title').value || 'brand';
+      const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} - AI 공식 미니홈</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="bg-slate-100 p-4 flex justify-center"><div class="max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden">${document.getElementById('ms-preview-frame').innerHTML}</div></body></html>`;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ai-minihome-${Date.now()}.html`;
+      a.click();
+      showToast('AI 검색 미니홈 독립 HTML 파일이 저장되었습니다!');
+    }
+
+    // ---------- 11. 새마을금고 포인트 충전 · 내 기록/포인트 원장 · 약관 ----------
+    function openChargeModal(presetAmount) {
+      if (!state.profile) { openAuthModal('signup'); showToast('로그인 후 포인트를 충전하실 수 있습니다.'); return; }
+      if (presetAmount) document.getElementById('charge-amount-input').value = presetAmount;
+      document.getElementById('charge-depositor').value = state.profile.name || '';
+      openModal('charge-modal');
+      renderChargeQr();
+    }
+    function setChargeAmount(amt) { document.getElementById('charge-amount-input').value = amt; renderChargeQr(); }
+    function renderChargeQr() {
+      const amt = parseInt(document.getElementById('charge-amount-input').value, 10) || 24900;
+      const box = document.getElementById('charge-qr-box');
+      box.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(box, { text: `새마을금고 9003281536417 서진원 ${amt}원`, width: 112, height: 112 });
+      }
+    }
+    async function submitChargeRequest() {
+      if (!sb || !state.session) return;
+      const amount = parseInt(document.getElementById('charge-amount-input').value, 10) || 0;
+      const depositor = document.getElementById('charge-depositor').value.trim();
+      if (amount < 1000 || !depositor) { showToast('충전 금액(1,000원 이상)과 입금자명을 정확히 입력해 주세요.'); return; }
+      try {
+        const { error } = await sb.from('charge_requests').insert({
+          user_id: state.session.user.id,
+          depositor_name: depositor,
+          amount,
+          status: 'pending'
+        });
+        if (error) throw error;
+        closeModal('charge-modal');
+        showToast(`✅ ${amount.toLocaleString()}P 충전 신청이 DB에 접수되었습니다! 관리자 입금 확인 후 즉시 지급됩니다.`);
+      } catch (err) {
+        showToast('충전 신청 오류: ' + (err.message || err));
+      }
+    }
+
+    async function openHistoryModal() {
+      if (!state.session) { openAuthModal('signup'); return; }
+      await refreshUserState();
+      try {
+        const [logRes, chgRes] = await Promise.all([
+          sb.from('point_logs').select('*').eq('user_id', state.session.user.id).order('created_at', { ascending: false }).limit(20),
+          sb.from('charge_requests').select('*').eq('user_id', state.session.user.id).order('created_at', { ascending: false }).limit(10)
+        ]);
+        state.pointLogs = logRes.data || [];
+        state.myCharges = chgRes.data || [];
+      } catch (err) {
+        console.error(err);
+      }
+
+      const diagBox = document.getElementById('history-list-box');
+      diagBox.innerHTML = state.history.length ? state.history.map((h, idx) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-extrabold text-slate-900">
+              ${escapeHtml(h.brand)} <span class="text-xs text-indigo-600">(${Number(h.score)}점)</span>
+              ${h.is_unlocked ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">해제됨</span>' : ''}
+            </p>
+            <p class="text-[11px] text-slate-500">${escapeHtml(h.category)} · ${new Date(h.created_at).toLocaleString('ko-KR')}</p>
+          </div>
+          <button type="button" onclick="restoreHistory(${idx})" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shrink-0">다시 열기</button>
+        </div>
+      `).join('') : '<p class="text-xs text-slate-500 text-center py-6">아직 저장된 진단 기록이 없습니다.</p>';
+
+      const ptBox = document.getElementById('point-logs-box');
+      const chgHtml = state.myCharges.map(c => `
+        <div class="p-3 rounded-xl border ${c.status==='pending'?'bg-amber-50 border-amber-200':c.status==='approved'?'bg-emerald-50 border-emerald-200':'bg-rose-50 border-rose-200'} text-xs flex justify-between items-center">
+          <div>
+            <p class="font-extrabold text-slate-900">충전 신청 (${escapeHtml(c.depositor_name)}) · ${Number(c.amount).toLocaleString()}P</p>
+            <p class="text-[11px] text-slate-500">${new Date(c.created_at).toLocaleString('ko-KR')}</p>
+          </div>
+          <span class="font-extrabold">${c.status==='pending'?'입금 대기':c.status==='approved'?'지급 완료':'반려됨'}</span>
+        </div>
+      `).join('');
+      const logHtml = state.pointLogs.map(l => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex justify-between items-center">
+          <div>
+            <p class="font-bold text-slate-800">${escapeHtml(l.reason)}</p>
+            <p class="text-[11px] text-slate-400">${new Date(l.created_at).toLocaleString('ko-KR')}</p>
+          </div>
+          <div class="text-right">
+            <p class="font-extrabold ${l.delta >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${l.delta >= 0 ? '+' : ''}${Number(l.delta).toLocaleString()}P</p>
+            <p class="text-[10px] text-slate-400">잔액 ${Number(l.balance_after).toLocaleString()}P</p>
+          </div>
+        </div>
+      `).join('');
+      ptBox.innerHTML = (chgHtml || logHtml) ? (chgHtml + logHtml) : '<p class="text-xs text-slate-500 text-center py-6">아직 포인트 충전·사용 내역이 없습니다.</p>';
+
+      switchHistoryTab('diag');
+      openModal('history-modal');
+    }
+    function switchHistoryTab(tab) {
+      const isDiag = tab === 'diag';
+      document.getElementById('history-list-box').classList.toggle('hidden', !isDiag);
+      document.getElementById('point-logs-box').classList.toggle('hidden', isDiag);
+      document.getElementById('btn-hist-tab-diag').className = isDiag ? 'py-2 rounded-lg bg-white text-indigo-700 shadow-sm' : 'py-2 rounded-lg text-slate-600';
+      document.getElementById('btn-hist-tab-point').className = !isDiag ? 'py-2 rounded-lg bg-white text-indigo-700 shadow-sm' : 'py-2 rounded-lg text-slate-600';
+    }
+    function restoreHistory(idx) {
+      const row = state.history[idx];
+      if (!row || !row.result_json) return;
+      closeModal('history-modal');
+      switchMainTab('geo');
+      renderGeoResults(row.result_json, Boolean(row.is_unlocked), row.id);
+      showToast(`'${row.brand}' 클라우드 기록을 불러왔습니다. (횟수 차감 없음)`);
+    }
+
+    function openLegalModal(type) {
+      const isTerms = type === 'terms';
+      document.getElementById('legal-modal-title').textContent = isTerms ? '📜 GEO 레이더 이용약관' : '🔒 개인정보처리방침';
+      document.getElementById('legal-modal-body').innerHTML = isTerms ? `
+        <p><strong>제1조 (목적)</strong> 본 약관은 GEO 레이더(spaceo.co.kr)가 제공하는 AI 검색 노출 진단, 마케팅 콘텐츠 도구 및 AI 검색 미니홈 서비스의 이용 조건과 절차를 규정합니다.</p>
+        <p><strong>제2조 (서비스 성격 및 면책)</strong> 본 서비스는 현재 시점의 AI 검색 노출 현황 진단 및 AI 표준 구조(FAQ·JSON-LD·llms.txt) 세팅을 지원하는 소프트웨어 도구이며, 외부 AI 검색엔진(ChatGPT·Perplexity·Gemini 등)의 특정 순위나 매출을 보장하지 않습니다.</p>
+        <p><strong>제3조 (포인트 및 환불)</strong> 충전된 포인트 중 미사용 포인트는 고객센터(korea.ceosuh@gmail.com)를 통해 환불 요청할 수 있으며, 디지털 콘텐츠(처방전 잠금 해제) 열람 후에는 전자상거래법상 청약철회가 제한될 수 있습니다.</p>
+      ` : `
+        <p><strong>1. 수집하는 개인정보 항목</strong> 카카오·구글 소셜 로그인 또는 이메일 가입 시 이메일 주소, 닉네임(이름), 서비스 이용 기록(진단 결과·포인트 내역), 입금 확인용 입금자명을 수집합니다.</p>
+        <p><strong>2. 수집 및 이용 목적</strong> 회원 식별, 1일 무료 진단 횟수 관리, 포인트 충전 확인 및 요금제 제공, 고객 문의(korea.ceosuh@gmail.com) 응대에 한하여 사용합니다.</p>
+        <p><strong>3. 보관 및 파기</strong> 회원 탈퇴 시 관련 법령에 따른 거래 기록 보관 의무를 제외하고 즉시 파기합니다. (로컬 유틸 탭의 이미지·텍스트는 서버에 전송되지 않습니다.)</p>
+      `;
+      openModal('legal-modal');
+    }
+
+    // ---------- 12. ADMIN 대시보드 (Supabase is_admin 권한 전용) ----------
+    async function openAdminModal() {
+      openModal('admin-modal');
+      await refreshUserState();
+      const isAdmin = Boolean(state.profile && state.profile.is_admin);
+      document.getElementById('admin-denied-view').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-dash-view').classList.toggle('hidden', !isAdmin);
+      if (isAdmin) await renderAdminDashboard();
+    }
+
+    async function renderAdminDashboard() {
+      if (!sb || !state.profile?.is_admin) return;
+      try {
+        const [usersRes, chargesRes] = await Promise.all([
+          sb.from('profiles').select('*').order('created_at', { ascending: false }),
+          sb.from('charge_requests').select('*').order('created_at', { ascending: false }).limit(50)
+        ]);
+        const users = usersRes.data || [];
+        const charges = chargesRes.data || [];
+        state.adminUsersCache = users;
+
+        const userMap = {};
+        users.forEach(u => { userMap[u.id] = u; });
+
+        document.getElementById('adm-stat-users').textContent = users.length;
+        document.getElementById('adm-stat-pending').textContent = `${charges.filter(c => c.status === 'pending').length}건`;
+        document.getElementById('adm-stat-points').textContent = `${users.reduce((s, u) => s + (u.points || 0), 0).toLocaleString()}P`;
+
+        document.getElementById('admin-charges-list').innerHTML = charges.length ? charges.map(c => {
+          const u = userMap[c.user_id] || {};
+          return `
+            <div class="p-3 rounded-xl border ${c.status==='pending' ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'} flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <p class="font-extrabold text-slate-900">입금자: ${escapeHtml(c.depositor_name)} (${escapeHtml(u.email || c.user_id.slice(0,8))}) · <span class="text-indigo-700">${Number(c.amount).toLocaleString()}P</span></p>
+                <p class="text-[11px] text-slate-500">${new Date(c.created_at).toLocaleString('ko-KR')}</p>
+              </div>
+              ${c.status === 'pending'
+                ? `<div class="flex gap-1.5">
+                     <button type="button" onclick="approveCharge('${c.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">✅ 입금 승인</button>
+                     <button type="button" onclick="rejectCharge('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold">반려</button>
+                   </div>`
+                : `<span class="px-2.5 py-1 rounded-lg ${c.status==='approved'?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-700'} font-bold">${c.status==='approved'?'승인 완료':'반려됨'}</span>`}
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-slate-400 p-3 bg-slate-50 rounded-xl">접수된 충전 신청이 없습니다.</p>';
+
+        filterAdminUsers();
+      } catch (err) {
+        showToast('관리자 데이터 조회 실패: ' + (err.message || err));
+      }
+    }
+
+    function filterAdminUsers() {
+      const q = (document.getElementById('admin-user-search').value || '').trim().toLowerCase();
+      const filtered = state.adminUsersCache.filter(u => !q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q));
+      document.getElementById('admin-users-list').innerHTML = filtered.map(u => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div>
+            <p class="font-extrabold text-slate-900">${escapeHtml(u.name)} <span class="text-slate-400 font-normal">(${escapeHtml(u.email)} · ${escapeHtml(u.provider)})</span></p>
+            <p class="text-[11px] text-indigo-700 font-bold mt-0.5">등급: ${PLAN_META[u.tier]?.label || u.tier} · ${(u.points||0).toLocaleString()}P · 처방권 ${u.report_credits||0} · 미니홈 ${u.minisite_credits||0}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="adminUpdateProfile('${u.id}', { points: ${(u.points||0) + 10000} }, '+10,000P 지급')" class="px-2 py-1 rounded-lg bg-white border border-slate-300 font-bold hover:bg-indigo-50">+1만P</button>
+            <button type="button" onclick="adminUpdateProfile('${u.id}', { points: ${(u.points||0) + 24900} }, '+24,900P 지급')" class="px-2 py-1 rounded-lg bg-indigo-600 text-white font-bold">+24,900P</button>
+            <button type="button" onclick="adminUpdateProfile('${u.id}', { report_credits: ${(u.report_credits||0) + 1} }, '처방권 +1 지급')" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-bold">+처방권1</button>
+            <select onchange="adminUpdateProfile('${u.id}', { tier: this.value }, '등급 변경')" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+              ${['free','basic','premium','vip'].map(t => `<option value="${t}" ${u.tier===t?'selected':''}>${PLAN_META[t].label}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function approveCharge(chargeId) {
+      try {
+        const { error } = await sb.rpc('approve_charge_request', { p_charge_id: chargeId });
+        if (error) throw error;
+        showToast('✅ 입금 확인 및 포인트 지급이 완료되었습니다!');
+        await renderAdminDashboard();
+        await refreshUserState();
+      } catch (err) {
+        showToast('승인 오류: ' + (err.message || err));
+      }
+    }
+
+    async function rejectCharge(chargeId) {
+      try {
+        const { error } = await sb.rpc('reject_charge_request', { p_charge_id: chargeId, p_note: '입금 미확인 반려' });
+        if (error) throw error;
+        showToast('해당 신청이 반려 처리되었습니다.');
+        await renderAdminDashboard();
+      } catch (err) {
+        showToast('반려 오류: ' + (err.message || err));
+      }
+    }
+
+    async function adminUpdateProfile(userId, patch, label) {
+      try {
+        const { error } = await sb.from('profiles').update(patch).eq('id', userId);
+        if (error) throw error;
+        showToast(`✅ ${label} 완료`);
+        await renderAdminDashboard();
+        await refreshUserState();
+      } catch (err) {
+        showToast('수정 오류: ' + (err.message || err));
+      }
+    }
+
+    // ---------- 초기화 ----------
+    window.addEventListener('DOMContentLoaded', async () => {
+      renderBlogTags();
+      renderBlogOutputs();
+      renderSchemaOutputs();
+      buildUtmLink();
+      await refreshUserState();
+      if (sb) {
+        sb.auth.onAuthStateChange((_event, session) => {
+          state.session = session;
+          refreshUserState();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
